@@ -21,9 +21,21 @@
     "stepsLabel": "Comment participer ?",
     "stepsTitle": "Trois étapes.\nZéro excuse.",
     "steps": [
-      { "title": "Inscris-toi", "text": "Choisis une sortie près de chez toi.", "note": "2 minutes chrono" },
-      { "title": "Cours à ton rythme", "text": "Rejoins le groupe, quel que soit ton niveau.", "note": "personne n'est laissé derrière" },
-      { "title": "Fais la différence", "text": "Participe au ramassage des déchets tout au long du parcours.", "note": "chaque canette compte" }
+      {
+        "title": "Inscris-toi",
+        "text": "Choisis une sortie près de chez toi.",
+        "note": "2 minutes chrono"
+      },
+      {
+        "title": "Cours à ton rythme",
+        "text": "Rejoins le groupe, quel que soit ton niveau.",
+        "note": "personne n'est laissé derrière"
+      },
+      {
+        "title": "Fais la différence",
+        "text": "Participe au ramassage des déchets tout au long du parcours.",
+        "note": "chaque canette compte"
+      }
     ],
     "storyLabel": "Notre histoire",
     "storyTitle": "Une idée simple.\nUne bande\nmotivée.",
@@ -38,9 +50,21 @@
     "partnersEmpty": "Nos premiers partenaires arrivent. Et si c'était vous ?",
     "ctaTitle": "Le prochain\npas est le tien.",
     "ctaActions": [
-      { "title": "Participer à une course", "text": "Trouve ta prochaine sortie et inscris-toi.", "href": "/evenements" },
-      { "title": "Devenir bénévole", "text": "Encadrer, organiser, communiquer : rejoins l'équipe.", "href": "/benevole" },
-      { "title": "Devenir partenaire", "text": "Associez votre structure à un engagement concret.", "href": "/partenaires#devenir-partenaire" }
+      {
+        "title": "Participer à une course",
+        "text": "Trouve ta prochaine sortie et inscris-toi.",
+        "href": "/evenements"
+      },
+      {
+        "title": "Devenir bénévole",
+        "text": "Encadrer, organiser, communiquer : rejoins l'équipe.",
+        "href": "/benevole"
+      },
+      {
+        "title": "Devenir partenaire",
+        "text": "Associez votre structure à un engagement concret.",
+        "href": "/partenaires#devenir-partenaire"
+      }
     ]
   },
   "footer": {
@@ -54,12 +78,30 @@
     "intro": "Notre association réunit celles et ceux qui veulent faire du sport et du bien autour d'eux. Une association loi 1901, jeune, ouverte à tous, qui transforme chaque sortie running en action concrète pour l'environnement.",
     "valuesTitle": "Ce qui nous\n*fait avancer.*",
     "values": [
-      { "title": "Protection de l'environnement", "text": "Chaque sortie laisse le parcours plus propre qu'à l'arrivée. Les déchets collectés sont triés et confiés aux filières adaptées." },
-      { "title": "Dépassement de soi", "text": "On vient pour courir un peu plus loin, un peu plus souvent. Et pour découvrir qu'on est capable de plus qu'on ne pensait." },
-      { "title": "Engagement citoyen", "text": "Agir sur son territoire, concrètement, sans attendre que d'autres le fassent à notre place." },
-      { "title": "Solidarité", "text": "Le groupe part ensemble et rentre ensemble. Les plus rapides bouclent, ramassent, attendent : personne n'est laissé derrière." },
-      { "title": "Jeunesse & initiative", "text": "Une association portée par des jeunes qui entreprennent, testent, apprennent et embarquent leur génération." },
-      { "title": "Sport pour tous", "text": "Gratuit ou presque, sans niveau requis, sans matériel spécifique. Une paire de baskets suffit." }
+      {
+        "title": "Protection de l'environnement",
+        "text": "Chaque sortie laisse le parcours plus propre qu'à l'arrivée. Les déchets collectés sont triés et confiés aux filières adaptées."
+      },
+      {
+        "title": "Dépassement de soi",
+        "text": "On vient pour courir un peu plus loin, un peu plus souvent. Et pour découvrir qu'on est capable de plus qu'on ne pensait."
+      },
+      {
+        "title": "Engagement citoyen",
+        "text": "Agir sur son territoire, concrètement, sans attendre que d'autres le fassent à notre place."
+      },
+      {
+        "title": "Solidarité",
+        "text": "Le groupe part ensemble et rentre ensemble. Les plus rapides bouclent, ramassent, attendent : personne n'est laissé derrière."
+      },
+      {
+        "title": "Jeunesse & initiative",
+        "text": "Une association portée par des jeunes qui entreprennent, testent, apprennent et embarquent leur génération."
+      },
+      {
+        "title": "Sport pour tous",
+        "text": "Gratuit ou presque, sans niveau requis, sans matériel spécifique. Une paire de baskets suffit."
+      }
     ],
     "charterTitle": "Cinq règles,\nzéro trace.",
     "charterNote": "à lire avant le départ ↓",
@@ -70,9 +112,18 @@
     "intro": "Des sorties en groupe, encadrées, gratuites et ouvertes à tous les niveaux. Repère le parcours sur la carte, filtre par niveau ou par date, et inscris-toi en deux minutes.",
     "kitTitle": "Dans ton sac.",
     "kit": [
-      { "title": "Tenue de course", "text": "Adaptée à la météo. Pas besoin de matériel technique." },
-      { "title": "Gourde", "text": "On évite les bouteilles jetables, évidemment." },
-      { "title": "Bonne humeur", "text": "Obligatoire. Les gants et les sacs, on s'en occupe." }
+      {
+        "title": "Tenue de course",
+        "text": "Adaptée à la météo. Pas besoin de matériel technique."
+      },
+      {
+        "title": "Gourde",
+        "text": "On évite les bouteilles jetables, évidemment."
+      },
+      {
+        "title": "Bonne humeur",
+        "text": "Obligatoire. Les gants et les sacs, on s'en occupe."
+      }
     ],
     "registrationText": "Gratuit. Tu reçois un rappel la veille avec les dernières infos."
   },
@@ -83,10 +134,22 @@
     "methodTitle": "Des chiffres honnêtes ou rien.",
     "methodIntro": "Nous ne publions que ce que nous mesurons. Voici comment chaque indicateur est calculé.",
     "method": [
-      { "title": "Kilomètres", "text": "Distance du parcours officiel, multipliée par le nombre de participants présents au départ." },
-      { "title": "Kilogrammes", "text": "Les sacs sont pesés à l'arrivée de chaque sortie, avant d'être confiés à la filière de collecte." },
-      { "title": "Participants", "text": "Nombre de personnes différentes ayant participé à au moins une sortie sur la saison." },
-      { "title": "Sorties", "text": "Sorties effectivement organisées (les sorties annulées ne sont pas comptées)." }
+      {
+        "title": "Kilomètres",
+        "text": "Distance du parcours officiel, multipliée par le nombre de participants présents au départ."
+      },
+      {
+        "title": "Kilogrammes",
+        "text": "Les sacs sont pesés à l'arrivée de chaque sortie, avant d'être confiés à la filière de collecte."
+      },
+      {
+        "title": "Participants",
+        "text": "Nombre de personnes différentes ayant participé à au moins une sortie sur la saison."
+      },
+      {
+        "title": "Sorties",
+        "text": "Sorties effectivement organisées (les sorties annulées ne sont pas comptées)."
+      }
     ]
   },
   "team": {
@@ -98,10 +161,26 @@
     "title": "Allons plus loin\n*ensemble.*",
     "intro": "Nous construisons un mouvement sportif et environnemental appelé à grandir. Nous cherchons des partenaires qui partagent nos valeurs pour l'accélérer, avec des actions concrètes, visibles et mesurables.",
     "offers": [
-      { "title": "Mécénat & sponsoring", "tag": "Entreprises", "text": "Soutien financier ou en nature (matériel, dotations), visibilité sur nos supports et nos événements, contreparties encadrées par la réglementation du mécénat." },
-      { "title": "Sorties sur mesure", "tag": "RSE", "text": "Une sortie running & ramassage dédiée à vos équipes : un format fédérateur, sportif et utile, à proximité de vos locaux." },
-      { "title": "Actions de territoire", "tag": "Collectivités", "text": "Co-organisation d'opérations de nettoyage, appui logistique, sensibilisation des habitants et valorisation des espaces naturels." },
-      { "title": "Projets éducatifs", "tag": "Écoles & assos", "text": "Interventions auprès des jeunes, événements communs, projets étudiants : construisons ensemble des formats qui leur ressemblent." }
+      {
+        "title": "Mécénat & sponsoring",
+        "tag": "Entreprises",
+        "text": "Soutien financier ou en nature (matériel, dotations), visibilité sur nos supports et nos événements, contreparties encadrées par la réglementation du mécénat."
+      },
+      {
+        "title": "Sorties sur mesure",
+        "tag": "RSE",
+        "text": "Une sortie running & ramassage dédiée à vos équipes : un format fédérateur, sportif et utile, à proximité de vos locaux."
+      },
+      {
+        "title": "Actions de territoire",
+        "tag": "Collectivités",
+        "text": "Co-organisation d'opérations de nettoyage, appui logistique, sensibilisation des habitants et valorisation des espaces naturels."
+      },
+      {
+        "title": "Projets éducatifs",
+        "tag": "Écoles & assos",
+        "text": "Interventions auprès des jeunes, événements communs, projets étudiants : construisons ensemble des formats qui leur ressemblent."
+      }
     ],
     "formTitle": "Parlons de votre projet.",
     "formText": "Décrivez-nous votre structure et vos envies : nous revenons vers vous sous une semaine avec une proposition adaptée."
@@ -114,16 +193,40 @@
     "title": "Rejoins\n*le mouvement.*",
     "intro": "Adhérer, c'est dire : je cours, je ramasse, et je soutiens celles et ceux qui organisent. C'est simple, rapide et sécurisé.",
     "perks": [
-      { "title": "Tu fais grandir le mouvement", "text": "Ton adhésion finance le matériel de collecte, l'assurance et l'organisation des sorties." },
-      { "title": "Tu as voix au chapitre", "text": "Les adhérents votent en assemblée générale et peuvent proposer de nouveaux parcours ou projets." },
-      { "title": "Tu es couvert·e", "text": "L'adhésion permet d'être couvert·e par l'assurance de l'association lors des activités." },
-      { "title": "Tu fais partie de la bande", "text": "Accès aux événements réservés aux adhérents et à la communauté." }
+      {
+        "title": "Tu fais grandir le mouvement",
+        "text": "Ton adhésion finance le matériel de collecte, l'assurance et l'organisation des sorties."
+      },
+      {
+        "title": "Tu as voix au chapitre",
+        "text": "Les adhérents votent en assemblée générale et peuvent proposer de nouveaux parcours ou projets."
+      },
+      {
+        "title": "Tu es couvert·e",
+        "text": "L'adhésion permet d'être couvert·e par l'assurance de l'association lors des activités."
+      },
+      {
+        "title": "Tu fais partie de la bande",
+        "text": "Accès aux événements réservés aux adhérents et à la communauté."
+      }
     ],
     "faq": [
-      { "title": "Faut-il adhérer pour participer à une sortie ?", "text": "Non : les sorties découverte sont ouvertes à tous. L'adhésion permet de soutenir l'association et de participer à sa vie démocratique." },
-      { "title": "Combien coûte l'adhésion ?", "text": "Le montant est fixé chaque année par l'assemblée générale. Il est indiqué sur le formulaire d'adhésion." },
-      { "title": "Quel niveau faut-il avoir ?", "text": "Aucun. Nos sorties sont pensées pour tous les niveaux, avec des groupes et des allures adaptés." },
-      { "title": "Mes données sont-elles protégées ?", "text": "Oui. Elles ne servent qu'à la gestion de l'association et ne sont jamais revendues. Voir notre politique de confidentialité." }
+      {
+        "title": "Faut-il adhérer pour participer à une sortie ?",
+        "text": "Non : les sorties découverte sont ouvertes à tous. L'adhésion permet de soutenir l'association et de participer à sa vie démocratique."
+      },
+      {
+        "title": "Combien coûte l'adhésion ?",
+        "text": "Le montant est fixé chaque année par l'assemblée générale. Il est indiqué sur le formulaire d'adhésion."
+      },
+      {
+        "title": "Quel niveau faut-il avoir ?",
+        "text": "Aucun. Nos sorties sont pensées pour tous les niveaux, avec des groupes et des allures adaptés."
+      },
+      {
+        "title": "Mes données sont-elles protégées ?",
+        "text": "Oui. Elles ne servent qu'à la gestion de l'association et ne sont jamais revendues. Voir notre politique de confidentialité."
+      }
     ],
     "soonText": "Les adhésions en ligne ouvrent très bientôt. En attendant, laisse-nous ton e-mail pour être prévenu·e."
   },
@@ -131,10 +234,22 @@
     "title": "Donne de\n*l'élan.*",
     "intro": "Chaque don, même modeste, se transforme en sorties organisées, en matériel de collecte et en kilos de déchets retirés de la nature.",
     "uses": [
-      { "title": "Matériel de collecte", "text": "Gants réutilisables, pinces, sacs, pesons." },
-      { "title": "Sécurité", "text": "Trousse de secours, gilets haute visibilité, assurance." },
-      { "title": "Sensibilisation", "text": "Supports pédagogiques, interventions auprès des jeunes." },
-      { "title": "Développement", "text": "Ouvrir de nouvelles sorties, dans de nouveaux quartiers et de nouvelles villes." }
+      {
+        "title": "Matériel de collecte",
+        "text": "Gants réutilisables, pinces, sacs, pesons."
+      },
+      {
+        "title": "Sécurité",
+        "text": "Trousse de secours, gilets haute visibilité, assurance."
+      },
+      {
+        "title": "Sensibilisation",
+        "text": "Supports pédagogiques, interventions auprès des jeunes."
+      },
+      {
+        "title": "Développement",
+        "text": "Ouvrir de nouvelles sorties, dans de nouveaux quartiers et de nouvelles villes."
+      }
     ],
     "taxNote": "",
     "soonText": "Les dons en ligne ouvrent très bientôt. En attendant, laisse-nous ton e-mail pour être prévenu·e."
@@ -143,10 +258,22 @@
     "title": "Donne un peu\n*de ton temps.*",
     "intro": "Une heure par mois ou une sortie par semaine : chaque coup de main compte. Choisis ta mission, on s'occupe du reste.",
     "missions": [
-      { "title": "Encadrer une sortie", "text": "Ouvrir ou fermer le groupe, veiller à la sécurité, motiver les troupes." },
-      { "title": "Logistique", "text": "Préparer le matériel, peser les sacs, organiser l'évacuation des déchets." },
-      { "title": "Communication", "text": "Photo, vidéo, réseaux sociaux, rédaction : raconter le mouvement." },
-      { "title": "Partenariats", "text": "Démarcher, accueillir et fidéliser nos partenaires." }
+      {
+        "title": "Encadrer une sortie",
+        "text": "Ouvrir ou fermer le groupe, veiller à la sécurité, motiver les troupes."
+      },
+      {
+        "title": "Logistique",
+        "text": "Préparer le matériel, peser les sacs, organiser l'évacuation des déchets."
+      },
+      {
+        "title": "Communication",
+        "text": "Photo, vidéo, réseaux sociaux, rédaction : raconter le mouvement."
+      },
+      {
+        "title": "Partenariats",
+        "text": "Démarcher, accueillir et fidéliser nos partenaires."
+      }
     ]
   },
   "contact": {
@@ -155,6 +282,21 @@
   },
   "legal": {
     "mentions": "## Éditeur du site\n\n{{legalName}}\nAssociation régie par la loi du 1er juillet 1901\nSiège : {{address}}\nN° RNA : {{rna}}\nSIRET : {{siret}}\nContact : {{email}}\n\nDirecteur·rice de la publication : {{publicationDirector}}\n\n## Hébergement\n\n{{host}}\n\n## Propriété intellectuelle\n\nL'ensemble des contenus de ce site — textes, photographies, logotypes, éléments graphiques — est la propriété de l'association ou de ses auteurs et ne peut être reproduit sans autorisation préalable.\n\n## Cartographie\n\nFonds de carte © contributeurs OpenStreetMap, rendu © CARTO.\n\n## Responsabilité\n\nL'association s'efforce d'assurer l'exactitude des informations diffusées, notamment les dates et lieux des sorties, qui peuvent être modifiés en fonction des conditions météorologiques ou de sécurité.",
-    "privacy": "Nous collectons le strict minimum de données, uniquement pour faire vivre l'association. Elles ne sont jamais vendues ni cédées.\n\n## Responsable du traitement\n\n{{legalName}}\n{{address}}\n{{email}}\n\n## Données collectées et finalités\n\n- **Inscription à une sortie** : prénom, nom, e-mail, téléphone (facultatif), niveau. Finalité : organisation et sécurité de la sortie. Base légale : exécution de la demande.\n- **Formulaire de contact** : nom, e-mail, message. Finalité : répondre à votre demande. Base légale : intérêt légitime.\n- **Candidature bénévole** : identité, coordonnées, disponibilités, message. Finalité : gestion du bénévolat. Base légale : consentement.\n- **Demande de partenariat** : structure, interlocuteur, coordonnées, projet. Finalité : étude de la demande. Base légale : intérêt légitime.\n- **Newsletter** : adresse e-mail. Finalité : envoi d'informations sur l'association. Base légale : consentement, retirable à tout moment.\n- **Adhésions et dons** : traités par HelloAsso, qui agit en qualité de responsable de traitement pour le paiement.\n\n## Durées de conservation\n\n- Inscriptions aux sorties : 12 mois après la sortie.\n- Contacts, candidatures et demandes de partenariat : 3 ans après le dernier échange.\n- Newsletter : jusqu'à la désinscription.\n\n## Destinataires\n\nSeuls les membres du bureau habilités accèdent à vos données, via une interface d'administration protégée par mot de passe. Les éventuels sous-traitants techniques (hébergeur, envoi d'e-mails) sont soumis au RGPD.\n\n## Cookies et services tiers\n\nCe site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Un cookie technique est utilisé uniquement pour l'espace d'administration. Les cartes chargent des fonds de carte depuis les serveurs de CARTO / OpenStreetMap ; les modules de paiement sont fournis par HelloAsso.\n\n## Vos droits\n\nVous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Pour l'exercer : {{email}}. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr)."
+    "privacy": "Nous collectons le strict minimum de données, uniquement pour faire vivre l'association. Elles ne sont jamais vendues ni cédées.\n\n## Responsable du traitement\n\n{{legalName}}\n{{address}}\n{{email}}\n\n## Données collectées et finalités\n\n- **Inscription à une sortie** : prénom, nom, e-mail, téléphone (facultatif), niveau. Finalité : organisation et sécurité de la sortie. Base légale : exécution de la demande.\n- **Formulaire de contact** : nom, e-mail, message. Finalité : répondre à votre demande. Base légale : intérêt légitime.\n- **Candidature bénévole** : identité, coordonnées, disponibilités, message. Finalité : gestion du bénévolat. Base légale : consentement.\n- **Demande de partenariat** : structure, interlocuteur, coordonnées, projet. Finalité : étude de la demande. Base légale : intérêt légitime.\n- **Newsletter** : adresse e-mail. Finalité : envoi d'informations sur l'association. Base légale : consentement, retirable à tout moment.\n- **Adhésions et dons** : traités par HelloAsso, qui agit en qualité de responsable de traitement pour le paiement.\n\n## Durées de conservation\n\n- Inscriptions aux sorties : 12 mois après la sortie.\n- Contacts, candidatures et demandes de partenariat : 3 ans après le dernier échange.\n- Newsletter : jusqu'à la désinscription.\n\n## Destinataires\n\nSeuls les membres du bureau habilités accèdent à vos données, via une interface d'administration protégée par mot de passe. Nos sous-traitants techniques sont soumis au RGPD : Vercel (hébergement du site) et Brevo, société française (envoi des e-mails de confirmation et de la newsletter).\n\n## Cookies et services tiers\n\nCe site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Un cookie technique est utilisé uniquement pour l'espace d'administration. Les cartes chargent des fonds de carte depuis les serveurs de CARTO / OpenStreetMap ; les modules de paiement sont fournis par HelloAsso.\n\n## Vos droits\n\nVous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Pour l'exercer : {{email}}. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr)."
+  },
+  "emails": {
+    "signature": "À très vite sur les parcours,\nL'équipe {association}",
+    "inscriptionSubject": "C'est confirmé : {sortie}, le {date}",
+    "inscriptionBody": "Salut {prenom},\n\nTon inscription à **{sortie}** est confirmée. On a hâte de courir avec toi !\n\n**Rendez-vous :** {date} à {heure}\n**Lieu :** {lieu}\n**Distance :** {distance} km\n\nPrévois une tenue de course et une gourde. Si tu ne peux finalement pas venir, réponds simplement à cet e-mail pour libérer ta place.",
+    "waitlistSubject": "Liste d'attente : {sortie}, le {date}",
+    "waitlistBody": "Salut {prenom},\n\nLa sortie **{sortie}** du {date} est complète pour le moment : tu es inscrit·e sur la **liste d'attente**.\n\nSi une place se libère, on te prévient par e-mail. Merci pour ton enthousiasme !",
+    "newsletterSubject": "Bienvenue dans la boucle !",
+    "newsletterBody": "Bonjour,\n\nMerci de rejoindre la newsletter de **{association}** ! Tu recevras nos prochaines sorties, les coulisses de l'association et nos bilans d'impact, au maximum une fois par mois.\n\nTu peux te désinscrire à tout moment en répondant à cet e-mail.",
+    "benevoleSubject": "Merci pour ta candidature !",
+    "benevoleBody": "Salut {prenom},\n\nMerci de vouloir t'engager avec **{association}** ! On a bien reçu ta candidature et on revient vers toi très vite pour en discuter.",
+    "contactSubject": "Nous avons bien reçu ton message",
+    "contactBody": "Bonjour {prenom},\n\nMerci pour ton message ! On l'a bien reçu et on te répond dans les meilleurs délais.",
+    "partenariatSubject": "Votre demande de partenariat",
+    "partenariatBody": "Bonjour {prenom},\n\nMerci pour l'intérêt que vous portez à **{association}** ! Nous avons bien reçu votre demande de partenariat et nous revenons vers vous très rapidement pour en échanger."
   }
 }

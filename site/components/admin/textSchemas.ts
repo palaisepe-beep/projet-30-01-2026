@@ -5,6 +5,7 @@ const A = (path: string, label: string, help?: string): FieldDef => ({ path, lab
 const TITLE_HELP = "Un retour à la ligne = une nouvelle ligne du titre. Entourez un mot d'astérisques (*mot*) pour le mettre en couleur.";
 const TITLE = (path: string, label = "Titre") => A(path, label, TITLE_HELP);
 const RICH = "Paragraphes séparés par une ligne vide. **gras**, [texte du lien](https://…), « ## » pour un intertitre, « - » pour une liste.";
+const EMAIL_HELP = "Envoyé automatiquement à la personne (nécessite Brevo, voir le tableau de bord). Variables : {prenom}, {sortie}, {date}, {heure}, {lieu}, {distance}, {association}. **gras** pour mettre en gras, ligne vide = nouveau paragraphe.";
 const ITEMS = (path: string, label: string, extra: FieldDef[] = []): FieldDef => ({
   path, label, type: "list", fields: [T("title", "Titre"), A("text", "Texte"), ...extra],
 });
@@ -96,6 +97,17 @@ export const TEXT_GROUPS: { key: string; label: string; fields: FieldDef[] }[] =
   },
   { key: "volunteer", label: "Page Bénévolat", fields: [TITLE("volunteer.title"), A("volunteer.intro", "Introduction"), ITEMS("volunteer.missions", "Missions proposées")] },
   { key: "contact", label: "Page Contact", fields: [TITLE("contact.title"), A("contact.intro", "Introduction")] },
+  {
+    key: "emails", label: "E-mails automatiques", fields: [
+      A("emails.signature", "Signature (fin de chaque e-mail)", EMAIL_HELP),
+      T("emails.inscriptionSubject", "Inscription à une sortie — objet", EMAIL_HELP), A("emails.inscriptionBody", "Inscription à une sortie — message", EMAIL_HELP),
+      T("emails.waitlistSubject", "Liste d'attente — objet"), A("emails.waitlistBody", "Liste d'attente — message"),
+      T("emails.newsletterSubject", "Newsletter — objet"), A("emails.newsletterBody", "Newsletter — message"),
+      T("emails.benevoleSubject", "Candidature bénévole — objet"), A("emails.benevoleBody", "Candidature bénévole — message"),
+      T("emails.contactSubject", "Message de contact — objet"), A("emails.contactBody", "Message de contact — message"),
+      T("emails.partenariatSubject", "Demande de partenariat — objet"), A("emails.partenariatBody", "Demande de partenariat — message"),
+    ],
+  },
   {
     key: "legal", label: "Mentions légales & confidentialité", fields: [
       A("legal.mentions", "Mentions légales", `${RICH} Variables : {{legalName}} {{address}} {{email}} {{rna}} {{siret}} {{publicationDirector}} {{host}} — une ligne dont la variable est vide est masquée.`),

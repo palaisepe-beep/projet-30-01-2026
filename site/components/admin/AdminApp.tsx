@@ -265,7 +265,7 @@ function Submissions({ formTypes }: { formTypes: Record<string, string> }) {
   );
 }
 
-export function AdminApp({ initial, counts, formTypes }: { initial: ContentMap; counts: Record<string, number>; formTypes: Record<string, string> }) {
+export function AdminApp({ initial, counts, formTypes, emails }: { initial: ContentMap; counts: Record<string, number>; formTypes: Record<string, string>; emails: { ready: boolean; hasKey: boolean; sender: string } }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("dashboard");
   const TABS: [Tab, string][] = [["dashboard", "Tableau de bord"], ["texts", "Textes du site"], ["stats", "Chiffres d'impact"], ["events", "Événements"], ["team", "Équipe"], ["gallery", "Galerie"], ["partners", "Partenaires"], ["news", "Actualités"], ["settings", "Réglages"], ["submissions", "Demandes reçues"]];
@@ -278,6 +278,7 @@ export function AdminApp({ initial, counts, formTypes }: { initial: ContentMap; 
     { ok: Boolean(initial.settings.helloasso.donationWidget || initial.settings.helloasso.donationUrl), label: "HelloAsso don non connecté (message « bientôt » affiché)", tab: "settings" as Tab },
     { ok: Object.values(initial.settings.socials).some(Boolean), label: "Réseaux sociaux non renseignés (icônes masquées)", tab: "settings" as Tab },
     { ok: Boolean(initial.settings.rna && initial.settings.address && initial.settings.host && initial.settings.publicationDirector), label: "Mentions légales : RNA, siège, hébergeur, directeur de publication", tab: "settings" as Tab },
+    { ok: emails.ready, label: emails.hasKey ? "E-mails automatiques : renseignez l'e-mail de contact (expéditeur validé dans Brevo)" : "E-mails automatiques non activés (clé Brevo à ajouter dans Vercel, voir README)", tab: (emails.hasKey ? "settings" : "texts") as Tab },
     { ok: Boolean(initial.settings.hero.image.src || initial.settings.hero.video), label: "Photo ou vidéo d'accueil (optionnel)", tab: "settings" as Tab },
   ];
   return (

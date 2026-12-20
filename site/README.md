@@ -33,13 +33,32 @@ Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est su
 | `BLOB_STORE_ID` / `BLOB_READ_WRITE_TOKEN` | ajoutées automatiquement en reliant le Blob store |
 | *(optionnel)* `NEXT_PUBLIC_SITE_URL` | adresse publique si vous branchez un nom de domaine (sinon l'adresse Vercel est utilisée) |
 | *(optionnel)* `SESSION_SECRET` | clé de session de 32+ caractères (sinon dérivée du mot de passe ; changer le mot de passe déconnecte l'admin) |
-| *(optionnel)* `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | notifications e-mail des formulaires |
-| *(optionnel)* `BREVO_API_KEY`, `BREVO_LIST_ID` | synchronisation de la newsletter |
+| *(optionnel)* `BREVO_API_KEY` | active les e-mails automatiques (voir « E-mails automatiques » ci-dessous) |
+| *(optionnel)* `BREVO_LIST_ID` | numéro de la liste Brevo où ajouter les inscrits à la newsletter |
+| *(optionnel)* `BREVO_SENDER_EMAIL`, `NOTIFY_EMAIL_TO` | expéditeur et destinataire des copies, si différents de l'e-mail de contact saisi dans l'admin |
 
 **Bon à savoir**
 - Tant que l'admin n'a rien modifié, le site affiche les contenus du dossier `content/` du dépôt. Dès la première modification, **c'est l'admin qui fait foi** : un redéploiement n'écrase jamais vos changements.
 - Les photos sont automatiquement réduites (2 400 px, WebP) avant l'envoi. Les autres fichiers (PDF, vidéo) sont limités à 4 Mo par la formule gratuite.
 - Pensez à télécharger régulièrement les exports CSV des demandes reçues.
+
+## E-mails automatiques (Brevo)
+
+Quand Brevo est branché, chaque formulaire envoie automatiquement :
+- **à la personne** : confirmation d'inscription à une sortie (ou « liste d'attente » si c'est complet) avec date, heure, lieu et lien vers le parcours ; e-mail de bienvenue newsletter ; accusé de réception pour les candidatures bénévoles, messages de contact et demandes de partenariat ;
+- **à l'association** : une copie de chaque demande (répondre à l'e-mail écrit directement à la personne).
+
+Les textes se modifient dans l'admin : **Textes du site → E-mails automatiques**.
+
+Mise en place (gratuit jusqu'à 300 e-mails par jour) :
+1. Créer un compte sur brevo.com avec l'e-mail de l'association.
+2. **Expéditeurs, domaines et IP dédiées → Expéditeurs** : ajouter et valider cet e-mail (Brevo envoie un code de confirmation).
+3. Dans l'admin du site, **Réglages → E-mail de contact** : saisir ce même e-mail.
+4. **SMTP & API → Clés API → Générer une nouvelle clé** : copier la clé.
+5. Sur Vercel, **Settings → Environment Variables** : ajouter `BREVO_API_KEY` avec cette clé, puis **Deployments → ⋯ → Redeploy**.
+6. *(Facultatif)* **Contacts → Listes** : créer une liste « Newsletter » et ajouter son numéro dans `BREVO_LIST_ID` pour y retrouver les inscrits et leur envoyer vos newsletters depuis Brevo.
+
+Le tableau de bord de l'admin indique si les e-mails sont actifs. Sans clé, rien n'est envoyé : les demandes restent consultables dans l'admin.
 
 ## Autre hébergement (serveur Node avec disque)
 
