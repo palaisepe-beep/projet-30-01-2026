@@ -16,7 +16,7 @@ export function Photo({ media, className = "", cut = "none", tone = "forest", se
       {media.src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={media.src} alt={media.alt} loading={priority ? "eager" : "lazy"} decoding="async"
-          className={`absolute inset-0 h-full w-full object-cover ${duotone ? "grayscale contrast-[1.15] brightness-[1.04] transition-[filter] duration-700 group-hover:grayscale-0" : ""}`} />
+          className={`absolute inset-0 h-full w-full object-cover ${duotone ? "grayscale contrast-[1.15] brightness-[1.04] transition-[filter] duration-700 group-hover:contrast-[1.2]" : ""}`} />
       ) : (
         <div className="absolute inset-0" role="img" aria-label={media.alt}>
           <Topo seed={seed} className="absolute inset-0 h-full w-full" opacity={0.35} cx={300 + (seed * 97) % 400} cy={300 + (seed * 53) % 400} />
