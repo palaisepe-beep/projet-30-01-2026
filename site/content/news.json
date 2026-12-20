@@ -1,12 +1,30 @@
 [
   {
+    "id": "n-2",
+    "slug": "run-for-clean-est-nee",
+    "title": "RUN FOR CLEAN est née",
+    "date": "2026-12-20",
+    "excerpt": "Une association toulousaine qui fait de chaque sortie running une occasion de ramasser les déchets croisés en chemin. Voici pourquoi on se lance.",
+    "body": "C'est officiel : RUN FOR CLEAN est désormais une association loi 1901, basée à Toulouse.\n\nL'idée est simple. Courir ensemble, à son rythme, et ramasser les déchets que l'on croise sur le parcours. Une sortie sportive devient ainsi une action concrète pour notre territoire, accessible à tous les niveaux.\n\nDerrière le projet, deux cofondateurs, Augustin Palaise et Théodore Salin, qui avaient envie d'agir plutôt que d'attendre. Leur ambition : rendre l'engagement environnemental plus accessible, plus concret et plus fédérateur.\n\nPour cette première saison, nous nous sommes fixé des objectifs : 1 000 km parcourus collectivement, 500 kg de déchets collectés, 100 participants et 20 sorties organisées. Ce sont des objectifs, pas encore des résultats : nous publierons nos vrais chiffres ici, sortie après sortie.\n\nLa date de la première sortie sera annoncée très bientôt. Pour ne pas la rater, inscris-toi à la newsletter ou suis-nous sur les réseaux.\n\nOn se retrouve sur les parcours.",
+    "cover": {
+      "src": "/actualites/run-for-clean-est-nee.webp",
+      "alt": "Visuel « RUN FOR CLEAN est née » aux couleurs de l'association",
+      "brief": ""
+    },
+    "published": true
+  },
+  {
     "id": "n-1",
     "slug": "le-site-est-en-ligne",
     "title": "Le site est en ligne",
     "date": "2026-12-20",
     "excerpt": "Événements, inscriptions, adhésion : tout ce qu'il faut pour nous rejoindre est désormais réuni ici.",
     "body": "Ce site est notre nouveau point de ralliement. Vous y trouverez le calendrier des prochaines sorties, la carte des parcours et les formulaires pour vous inscrire, devenir bénévole ou nous proposer un partenariat.\n\nNos chiffres d'impact y seront publiés en toute transparence, sortie après sortie.\n\nÀ très vite sur les parcours.",
-    "cover": { "src": "", "alt": "Coureurs au départ", "brief": "Départ d'une sortie, groupe de dos, lumière du matin" },
+    "cover": {
+      "src": "",
+      "alt": "Coureurs au départ",
+      "brief": "Départ d'une sortie, groupe de dos, lumière du matin"
+    },
     "published": true
   }
 ]
