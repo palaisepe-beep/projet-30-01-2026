@@ -45,6 +45,20 @@ Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est su
 
 Sans Vercel Blob, le site enregistre tout sur le disque : dans le dossier indiqué par `DATA_DIR` (un volume persistant), ou dans le projet en local. Exemple sur Railway : Root Directory `site` (le fichier `railway.json` définit les commandes), volume monté sur `/data`, variables `DATA_DIR=/data` et `ADMIN_PASSWORD`.
 
+## Logo (écusson)
+
+Les fichiers du logo sont dans `public/brand/` et téléchargeables depuis le site (`https://<adresse du site>/brand/<fichier>`) :
+
+| Fichier | Usage |
+|---|---|
+| `reseaux-sociaux-profil-1080.png` | photo de profil Instagram, TikTok, LinkedIn, HelloAsso (fond vert) |
+| `reseaux-sociaux-profil-citron-1080.png` | variante fond vert citron |
+| `impression-ecusson-{vert,citron,blanc,noir}-3000.png` | impression (t-shirts, stickers, affiches), fond transparent |
+| `ecusson-*.svg` | versions vectorielles (agrandissables à l'infini, pour l'imprimeur) |
+| `icone-lime-sur-vert.svg` | version simplifiée pour les très petites tailles (icône d'onglet) |
+
+Dans le site, l'écusson est dessiné par `components/Badge.tsx` (il prend la couleur du texte autour). Les textes sont vectorisés : aucune police n'est nécessaire pour l'afficher ou l'imprimer.
+
 ## Tout se gère depuis l'admin (`/admin`)
 
 | Onglet | Ce qu'on y modifie |
