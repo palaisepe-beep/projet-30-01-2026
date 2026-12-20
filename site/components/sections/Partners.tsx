@@ -1,4 +1,5 @@
-import type { Partner, Settings } from "@/lib/types";
+import type { Partner, Settings, Texts } from "@/lib/types";
+import { titleLines } from "@/lib/richtext";
 import { Button, SectionLabel } from "../Button";
 import { LineReveal, Reveal } from "../Reveal";
 
@@ -29,30 +30,26 @@ export function PartnerLogos({ partners }: { partners: Partner[] }) {
   );
 }
 
-export function Partners({ partners, settings }: { partners: Partner[]; settings: Settings }) {
+export function Partners({ partners, settings, t }: { partners: Partner[]; settings: Settings; t: Texts["home"] }) {
   return (
     <section className="bg-bone py-24 md:py-36">
       <div className="container-x">
         <div className="mb-14 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionLabel index="07">Nos partenaires</SectionLabel>
-            <h2 className="display-lg mt-6 text-forest"><LineReveal lines={["Allons plus loin", "ensemble."]} /></h2>
+            <SectionLabel index="07">{t.partnersLabel}</SectionLabel>
+            <h2 className="display-lg mt-6 text-forest"><LineReveal lines={titleLines(t.partnersTitle)} /></h2>
           </div>
           <Reveal className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
-            <p className="text-lg text-ink/75">
-              Entreprises, collectivités, établissements scolaires, associations : vous partagez nos valeurs ? Construisons des actions concrètes, visibles et mesurables sur le territoire.
-            </p>
+            <p className="text-lg text-ink/75">{t.partnersText}</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/partenaires#devenir-partenaire" variant="ink">Devenir partenaire</Button>
-              {settings.partnershipDeckUrl ? (
+              {settings.partnershipDeckUrl && (
                 <Button href={settings.partnershipDeckUrl} variant="ghost-dark" external>Dossier de partenariat</Button>
-              ) : (
-                <span className="btn btn-ghost-dark cursor-not-allowed opacity-50" title="Le dossier sera bientôt disponible"><span>Dossier — bientôt disponible</span></span>
               )}
             </div>
           </Reveal>
         </div>
-        {partners.length === 0 && <p className="eyebrow mb-4 opacity-60">Nos premiers partenaires arrivent. Et si c&apos;était vous ?</p>}
+        {partners.length === 0 && <p className="eyebrow mb-4 opacity-60">{t.partnersEmpty}</p>}
         <PartnerLogos partners={partners} />
       </div>
     </section>

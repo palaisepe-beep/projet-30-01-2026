@@ -1,4 +1,5 @@
 import type { GalleryItem } from "@/lib/types";
+import { titleLines } from "@/lib/richtext";
 import { SectionLabel } from "../Button";
 import { Photo } from "../Photo";
 import { ImageReveal, LineReveal, Parallax } from "../Reveal";
@@ -32,14 +33,14 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   );
 }
 
-export function Gallery({ items }: { items: GalleryItem[] }) {
+export function Gallery({ items, label, title }: { items: GalleryItem[]; label: string; title: string }) {
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-bone md:py-36">
       <div className="container-x">
         <div className="mb-14 grid gap-6 md:mb-20 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <SectionLabel index="06" className="text-lime">Galerie</SectionLabel>
-            <h2 className="display-lg mt-6"><LineReveal lines={["Sueur, sourires", <span key="s" className="text-lime">&amp; sacs pleins.</span>]} /></h2>
+            <SectionLabel index="06" className="text-lime">{label}</SectionLabel>
+            <h2 className="display-lg mt-6"><LineReveal lines={titleLines(title)} /></h2>
           </div>
         </div>
         <GalleryGrid items={items} />

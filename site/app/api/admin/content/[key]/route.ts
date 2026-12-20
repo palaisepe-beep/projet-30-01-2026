@@ -21,7 +21,7 @@ export async function PUT(req: Request, ctx: RouteContext<"/api/admin/content/[k
   const { key } = await ctx.params;
   if (!CONTENT_KEYS.includes(key as ContentKey)) return NextResponse.json({ error: "Inconnu" }, { status: 404 });
   const value = await req.json().catch(() => null);
-  const isList = !["settings", "stats"].includes(key);
+  const isList = !["settings", "stats", "texts"].includes(key);
   if (value === null || (isList ? !Array.isArray(value) : typeof value !== "object" || Array.isArray(value)))
     return NextResponse.json({ error: "Format invalide" }, { status: 400 });
   try {

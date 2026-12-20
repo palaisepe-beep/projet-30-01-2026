@@ -1,12 +1,10 @@
-# Site de l'association — « Courir pour plus que soi »
+# Site de l'association RUN FOR CLEAN — « Courir pour plus que soi »
 
 Site vitrine et outil de gestion d'une association qui réunit course à pied et ramassage de déchets.
 
 **Stack :** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Framer Motion · Lenis (défilement fluide) · Leaflet (cartes).
 
-> ⚠️ **Nom provisoire.** « TRACE » est un nom de travail : il se change en un clic dans l'admin (Réglages → Nom de l'association) et se répercute partout (logo, titres, SEO, pied de page).
-
-## Démarrer
+## Démarrer en local
 
 ```bash
 cd site
@@ -16,48 +14,44 @@ npm run dev          # http://localhost:3000
 
 Admin : http://localhost:3000/admin. En développement, sans variable d'environnement, le mot de passe est `admin-dev-local`.
 
-## Mise en production
+## Mise en ligne sur Railway
 
-1. Copier `.env.example` en `.env` et renseigner **au minimum** `ADMIN_PASSWORD` (12 caractères min.), `SESSION_SECRET` (32 caractères min.) et `NEXT_PUBLIC_SITE_URL`.
-2. `npm run build && npm start`.
+1. **New Project → Deploy from GitHub repo**, choisir ce dépôt.
+2. Dans le service : **Settings → Root Directory** = `site`. Le fichier `site/railway.json` définit déjà les commandes de build et de démarrage.
+3. **Ajouter un volume** (clic droit sur le service → *Attach volume*), point de montage : `/data`. C'est là que sont conservés les contenus modifiés dans l'admin, les photos téléversées et les réponses aux formulaires. Sans volume, tout serait perdu à chaque redéploiement.
+4. **Variables** :
 
-**Hébergement :** l'admin enregistre les contenus dans `content/*.json` et les médias / formulaires dans `data/`. Il faut donc un hébergement **avec disque persistant** : VPS, o2switch / Infomaniak (Node.js), Railway, Render (avec disque), Docker… Sur Vercel/Netlify (disque en lecture seule), le site public fonctionne mais l'admin ne peut pas enregistrer : il faudrait brancher une base de données (Supabase, Postgres) ou un CMS headless à la place de `lib/content.ts` et `lib/submissions.ts`.
-
-Pensez à sauvegarder régulièrement les dossiers `content/` et `data/`.
-
-## Ce que l'admin permet de modifier
-
-| Onglet | Contenu |
+| Variable | Valeur |
 |---|---|
-| Chiffres d'impact | Les 4 indicateurs, en mode **objectifs** (affiché « Objectifs — pas encore des résultats ») ou **résultats** |
-| Événements | Date, heure, lieu, coordonnées, distance, niveau, places, description, **tracé GPS** (aperçu en direct) |
-| Équipe | Prénom, fonction, présentation, portrait |
-| Galerie | Photos par catégorie et format, paires avant / après |
+| `DATA_DIR` | `/data` |
+| `ADMIN_PASSWORD` | mot de passe de l'admin (12 caractères minimum) |
+| `SESSION_SECRET` | chaîne aléatoire de 32+ caractères — `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine.fr` |
+| *(optionnel)* `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | notifications e-mail des formulaires |
+| *(optionnel)* `BREVO_API_KEY`, `BREVO_LIST_ID` | synchronisation de la newsletter |
+
+5. **Settings → Networking → Custom Domain** pour brancher le nom de domaine (ajouter l'enregistrement CNAME indiqué chez le registraire).
+
+Au premier démarrage, les contenus du dossier `content/` du dépôt sont copiés dans le volume ; ensuite, **c'est l'admin qui fait foi** : un redéploiement n'écrase jamais vos modifications. Pensez à télécharger régulièrement les exports CSV et, si besoin, une sauvegarde du volume (Railway → Volume → Backups).
+
+## Tout se gère depuis l'admin (`/admin`)
+
+| Onglet | Ce qu'on y modifie |
+|---|---|
+| Tableau de bord | Ce qu'il reste à compléter avant/après la mise en ligne, nombre de demandes reçues |
+| **Textes du site** | Tous les titres, paragraphes, listes (étapes, valeurs, FAQ, missions…), messages et pages légales, page par page |
+| Chiffres d'impact | Les indicateurs, en mode **objectifs** (affiché « Objectifs — pas encore des résultats ») ou **résultats** |
+| Événements | Sorties : date, heure, lieu, coordonnées, distance, niveau, places, description, **tracé GPS** (aperçu en direct) |
+| Équipe | Nom, fonction, présentation, portrait |
+| Galerie | Photos par catégorie et format, paires avant / après (la section apparaît dès la première photo) |
 | Partenaires | Nom, catégorie, logo, lien |
 | Actualités | Articles (brouillon / publié) |
-| Réglages | Nom, coordonnées, mentions légales, réseaux sociaux, HelloAsso, dossier de partenariat (PDF), photos / vidéo d'accueil |
-| Demandes reçues | Inscriptions, contacts, bénévoles, partenariats, newsletter — consultation, **export CSV**, suppression (droit à l'effacement) |
+| Réglages | Nom, e-mail, mentions légales, réseaux sociaux, HelloAsso, dossier de partenariat (PDF), photos / vidéo d'accueil, sections affichées sur l'accueil, description pour Google |
+| Demandes reçues | Inscriptions, contacts, bénévoles, partenariats, newsletter — consultation, **export CSV**, suppression |
 
-Le tableau de bord de l'admin liste ce qu'il reste à compléter avant la mise en ligne.
+**Mise en forme des textes :** dans un titre, chaque retour à la ligne crée une nouvelle ligne et `*mot*` met le mot en couleur. Dans un paragraphe : ligne vide = nouveau paragraphe, `**gras**`, `[lien](https://…)`, `## Intertitre`, `- liste`.
 
-## Contenus livrés à remplacer (aucune donnée inventée n'est présentée comme réelle)
-
-- **Chiffres d'impact** : affichés comme *objectifs de première saison* ; les valeurs (500 km, 300 kg, 250 participants, 20 événements) sont des **exemples à valider** par le bureau.
-- **3 événements d'exemple** à Toulouse, signalés par un badge « Exemple » sur le site.
-- **Fondateurs** : fiches « Prénom / Présentation à rédiger » grisées, à compléter.
-- **Partenaires** : aucun. Des emplacements « Votre logo ici » invitent à devenir partenaire.
-- **Photos** : aucune photo de banque d'images. Chaque emplacement affiche un visuel graphique (courbes de niveau) avec le **brief photo** correspondant, jusqu'au téléversement des vraies images.
-- **Mentions légales** : RNA, SIRET, siège, hébergeur, directeur de publication à renseigner.
-
-## Services externes à connecter
-
-| Service | Où | Nécessite |
-|---|---|---|
-| **HelloAsso** (adhésions, dons) | Admin → Réglages | URL du widget (HelloAsso → Diffuser → Intégrer) ou du formulaire. Tant que rien n'est renseigné, un encart « Module HelloAsso à connecter » s'affiche. |
-| **Notifications e-mail** des formulaires | `.env` | Compte [Resend](https://resend.com) : `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` |
-| **Newsletter** | `.env` | Compte Brevo : `BREVO_API_KEY`, `BREVO_LIST_ID` (sinon les inscrits sont stockés et exportables en CSV) |
-| **Réseaux sociaux** | Admin → Réglages | URL Instagram, LinkedIn, TikTok (icônes grisées tant qu'elles manquent) |
-| **Cartes** | — | Fonds CARTO / OpenStreetMap, sans clé |
+**Éléments masqués tant qu'ils ne sont pas renseignés :** icônes des réseaux sociaux, e-mail et téléphone, bouton du dossier de partenariat, lignes des mentions légales (RNA, SIRET, siège, hébergeur…). Sans HelloAsso, les pages Adhésion et Don affichent « bientôt disponible » avec une inscription à la newsletter. Sans sortie programmée, le site affiche « Les prochaines dates arrivent très bientôt ».
 
 ## Organisation du code
 

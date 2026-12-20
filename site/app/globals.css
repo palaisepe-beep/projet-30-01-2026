@@ -26,13 +26,13 @@
 @utility display {
   font-family: var(--font-display);
   text-transform: uppercase;
-  line-height: 0.86;
+  line-height: 0.92;
   letter-spacing: -0.005em;
   font-weight: 400;
 }
 @utility display-xl { @apply display; font-size: clamp(3.4rem, 17vw, 6rem); @media (width >= 48rem) { font-size: clamp(5rem, 13.5vw, 13rem); } }
 @utility display-lg { @apply display; font-size: clamp(2.8rem, 8.5vw, 8rem); }
-@utility display-md { @apply display; font-size: clamp(2.2rem, 5.5vw, 5rem); line-height: 0.95; }
+@utility display-md { @apply display; font-size: clamp(2.2rem, 5.5vw, 5rem); line-height: 1; }
 @utility display-sm { @apply display; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 0.95; }
 @utility eyebrow {
   font-family: var(--font-mono);
@@ -162,3 +162,6 @@
   .adm-btn { @apply inline-flex items-center bg-white px-3 py-2 text-sm font-semibold ring-1 ring-ink/15 hover:bg-mineral disabled:opacity-30; }
   .adm-btn-primary { @apply inline-flex items-center bg-forest px-4 py-2 text-sm font-bold text-lime hover:bg-ink disabled:opacity-40; }
 }
+
+/* Briefs photo masqués hors mode préparation */
+[data-briefs="off"] .photo-brief { display: none; }

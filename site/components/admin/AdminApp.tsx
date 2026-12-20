@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ContentMap, ContentKey } from "@/lib/types";
 import { ObjectEditor, type FieldDef } from "./fields";
+import { TEXT_GROUPS } from "./textSchemas";
 
 const LEVELS = ["Découverte", "Intermédiaire", "Confirmé"];
 
-const SCHEMAS: Record<Exclude<ContentKey, "settings" | "stats">, { title: string; itemLabel: (x: any) => string; fields: FieldDef[]; blank: () => any; help?: string }> = {
+const SCHEMAS: Record<Exclude<ContentKey, "settings" | "stats" | "texts">, { title: string; itemLabel: (x: any) => string; fields: FieldDef[]; blank: () => any; help?: string }> = {
   events: {
     title: "Événements",
-    help: "Les événements marqués « Exemple » affichent un badge public : remplacez-les par vos vraies sorties ou décochez « Publié ».",
+    help: "Ajoutez vos sorties ici. Tant qu'aucune sortie à venir n'est publiée, le site affiche « Les prochaines dates arrivent très bientôt » (texte modifiable dans Textes du site). Les sorties passées sont automatiquement retirées du calendrier.",
     itemLabel: (e) => `${e.date} — ${e.title}${e.sample ? " (exemple)" : ""}${e.published ? "" : " [brouillon]"}`,
     fields: [
       { path: "title", label: "Titre", type: "text" },
@@ -27,19 +28,18 @@ const SCHEMAS: Record<Exclude<ContentKey, "settings" | "stats">, { title: string
       { path: "description", label: "Description", type: "textarea" },
       { path: "route", label: "Tracé GPS (une paire « latitude,longitude » par ligne)", type: "route", help: "Astuce : exportez un GPX depuis Strava / Komoot et copiez les coordonnées, ou tracez sur geojson.io." },
       { path: "published", label: "Publié", type: "checkbox" },
-      { path: "sample", label: "Événement d'exemple (badge)", type: "checkbox" },
     ],
     blank: () => ({ id: `ev-${Date.now()}`, slug: `sortie-${Date.now().toString(36)}`, title: "Nouvelle sortie", date: new Date().toISOString().slice(0, 10), time: "09:30", meetingPoint: "", city: "Toulouse", lat: 43.6047, lng: 1.4442, distanceKm: 5, level: "Découverte", places: 30, description: "", route: "", sample: false, published: false }),
   },
   team: {
     title: "Équipe",
-    itemLabel: (m) => `${m.firstName} — ${m.role}${m.placeholder ? " (à compléter)" : ""}`,
+    itemLabel: (m) => `${m.firstName} — ${m.role}${m.photo?.src ? "" : " (photo à ajouter)"}`,
     fields: [
       { path: "firstName", label: "Prénom et nom", type: "text" },
       { path: "role", label: "Fonction", type: "text" },
       { path: "bio", label: "Courte présentation", type: "textarea" },
       { path: "photo", label: "Portrait", type: "media" },
-      { path: "placeholder", label: "Fiche provisoire (texte grisé)", type: "checkbox" },
+      { path: "placeholder", label: "Présentation provisoire (texte grisé en italique)", type: "checkbox" },
     ],
     blank: () => ({ id: `m-${Date.now()}`, firstName: "Prénom", role: "Fonction", bio: "", photo: { src: "", alt: "Portrait" }, placeholder: false }),
   },
@@ -84,7 +84,8 @@ const SCHEMAS: Record<Exclude<ContentKey, "settings" | "stats">, { title: string
 
 const SETTINGS_FIELDS: FieldDef[] = [
   { path: "name", label: "Nom de l'association (logo)", type: "text" },
-  { path: "tagline", label: "Signature", type: "text" },
+  { path: "tagline", label: "Signature (onglet du navigateur)", type: "text" },
+  { path: "seoDescription", label: "Description pour Google et les partages", type: "textarea" },
   { path: "legalName", label: "Dénomination légale complète", type: "text", wide: true },
   { path: "city", label: "Ville", type: "text" },
   { path: "coordinates", label: "Coordonnées affichées", type: "text" },
@@ -103,6 +104,13 @@ const SETTINGS_FIELDS: FieldDef[] = [
   { path: "helloasso.donationWidget", label: "HelloAsso — widget don", type: "url" },
   { path: "helloasso.donationUrl", label: "HelloAsso — lien don (si pas de widget)", type: "url" },
   { path: "partnershipDeckUrl", label: "Dossier de partenariat (PDF)", type: "file" },
+  { path: "sections.impact", label: "Accueil : afficher « Notre impact »", type: "checkbox" },
+  { path: "sections.events", label: "Accueil : afficher « Prochains événements »", type: "checkbox" },
+  { path: "sections.steps", label: "Accueil : afficher « Comment participer »", type: "checkbox" },
+  { path: "sections.story", label: "Accueil : afficher « Notre histoire »", type: "checkbox" },
+  { path: "sections.gallery", label: "Accueil : afficher la galerie (apparaît dès qu'au moins une photo est ajoutée)", type: "checkbox" },
+  { path: "sections.partners", label: "Accueil : afficher les partenaires", type: "checkbox" },
+  { path: "showPhotoBriefs", label: "Afficher les consignes photo sur les visuels d'attente (mode préparation)", type: "checkbox" },
   { path: "hero.video", label: "Vidéo d'accueil (MP4, optionnelle)", type: "file" },
   { path: "hero.image", label: "Photo d'accueil", type: "media" },
   { path: "mission.image", label: "Photo « Notre mission »", type: "media" },
@@ -155,6 +163,24 @@ function ObjectPanel<K extends "settings" | "stats">({ k, initial, schema, intro
       <SaveBar dirty={s.dirty} saving={s.saving} onSave={s.save} msg={s.msg} />
       {intro}
       <ObjectEditor schema={schema} value={s.value} onChange={s.update} />
+    </>
+  );
+}
+
+function TextsPanel({ initial }: { initial: ContentMap["texts"] }) {
+  const s = useSaver("texts", initial);
+  const [group, setGroup] = useState(TEXT_GROUPS[0].key);
+  const g = TEXT_GROUPS.find((x) => x.key === group)!;
+  return (
+    <>
+      <SaveBar dirty={s.dirty} saving={s.saving} onSave={s.save} msg={s.msg} />
+      <div className="mb-6 flex flex-wrap gap-2">
+        {TEXT_GROUPS.map((x) => (
+          <button key={x.key} onClick={() => setGroup(x.key)} className={x.key === group ? "adm-btn-primary" : "adm-btn"}>{x.label}</button>
+        ))}
+      </div>
+      <p className="mb-6 border-l-4 border-lime bg-white p-4 text-sm">Les modifications de tous les groupes sont enregistrées ensemble avec le bouton « Enregistrer et publier ».</p>
+      <div className="max-w-4xl"><ObjectEditor schema={g.fields} value={s.value} onChange={s.update} /></div>
     </>
   );
 }
@@ -242,16 +268,17 @@ function Submissions({ formTypes }: { formTypes: Record<string, string> }) {
 export function AdminApp({ initial, counts, formTypes }: { initial: ContentMap; counts: Record<string, number>; formTypes: Record<string, string> }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("dashboard");
-  const TABS: [Tab, string][] = [["dashboard", "Tableau de bord"], ["stats", "Chiffres d'impact"], ["events", "Événements"], ["team", "Équipe"], ["gallery", "Galerie"], ["partners", "Partenaires"], ["news", "Actualités"], ["settings", "Réglages"], ["submissions", "Demandes reçues"]];
+  const TABS: [Tab, string][] = [["dashboard", "Tableau de bord"], ["texts", "Textes du site"], ["stats", "Chiffres d'impact"], ["events", "Événements"], ["team", "Équipe"], ["gallery", "Galerie"], ["partners", "Partenaires"], ["news", "Actualités"], ["settings", "Réglages"], ["submissions", "Demandes reçues"]];
+  const today = new Date().toISOString().slice(0, 10);
   const checks = [
-    { ok: initial.stats.mode === "results", label: "Chiffres d'impact : actuellement des objectifs (valeurs d'exemple à valider)", tab: "stats" as Tab },
-    { ok: !initial.events.some((e) => e.sample && e.published), label: "Des événements d'exemple sont encore publiés", tab: "events" as Tab },
-    { ok: !initial.team.some((m) => m.placeholder), label: "Fiches fondateurs à compléter (prénoms, photos, présentations)", tab: "team" as Tab },
-    { ok: Boolean(initial.settings.helloasso.membershipWidget || initial.settings.helloasso.membershipUrl), label: "HelloAsso adhésion non connecté", tab: "settings" as Tab },
-    { ok: Boolean(initial.settings.helloasso.donationWidget || initial.settings.helloasso.donationUrl), label: "HelloAsso don non connecté", tab: "settings" as Tab },
-    { ok: Object.values(initial.settings.socials).some(Boolean), label: "Liens Instagram / LinkedIn / TikTok à renseigner", tab: "settings" as Tab },
-    { ok: Boolean(initial.settings.rna), label: "Mentions légales : RNA, siège, hébergeur à compléter", tab: "settings" as Tab },
-    { ok: Boolean(initial.settings.hero.image.src || initial.settings.hero.video), label: "Photo ou vidéo d'accueil à téléverser", tab: "settings" as Tab },
+    { ok: initial.events.some((e) => e.published && e.date >= today), label: "Aucune sortie à venir publiée (le site affiche « prochaines dates bientôt »)", tab: "events" as Tab },
+    { ok: initial.team.every((m) => m.photo?.src), label: "Photo(s) de l'équipe à ajouter", tab: "team" as Tab },
+    { ok: Boolean(initial.settings.email), label: "E-mail de contact à renseigner", tab: "settings" as Tab },
+    { ok: Boolean(initial.settings.helloasso.membershipWidget || initial.settings.helloasso.membershipUrl), label: "HelloAsso adhésion non connecté (message « bientôt » affiché)", tab: "settings" as Tab },
+    { ok: Boolean(initial.settings.helloasso.donationWidget || initial.settings.helloasso.donationUrl), label: "HelloAsso don non connecté (message « bientôt » affiché)", tab: "settings" as Tab },
+    { ok: Object.values(initial.settings.socials).some(Boolean), label: "Réseaux sociaux non renseignés (icônes masquées)", tab: "settings" as Tab },
+    { ok: Boolean(initial.settings.rna && initial.settings.address && initial.settings.host && initial.settings.publicationDirector), label: "Mentions légales : RNA, siège, hébergeur, directeur de publication", tab: "settings" as Tab },
+    { ok: Boolean(initial.settings.hero.image.src || initial.settings.hero.video), label: "Photo ou vidéo d'accueil (optionnel)", tab: "settings" as Tab },
   ];
   return (
     <div className="fixed inset-0 z-[90] flex flex-col bg-bone text-ink md:flex-row">
@@ -296,8 +323,9 @@ export function AdminApp({ initial, counts, formTypes }: { initial: ContentMap; 
         )}
         {tab === "stats" && (
           <ObjectPanel k="stats" initial={initial.stats} schema={STATS_FIELDS}
-            intro={<p className="mb-6 border-l-4 border-lime bg-white p-4 text-sm">Ne publiez en mode <strong>results</strong> que des chiffres réellement mesurés. En mode <strong>goals</strong>, le site affiche clairement « Objectifs — pas encore des résultats ». Les valeurs livrées sont des exemples à remplacer par vos objectifs.</p>} />
+            intro={<p className="mb-6 border-l-4 border-lime bg-white p-4 text-sm">Ne publiez en mode <strong>results</strong> que des chiffres réellement mesurés. En mode <strong>goals</strong>, le site affiche clairement « Objectifs — pas encore des résultats ».</p>} />
         )}
+        {tab === "texts" && <TextsPanel initial={initial.texts} />}
         {tab === "settings" && <ObjectPanel k="settings" initial={initial.settings} schema={SETTINGS_FIELDS} />}
         {(["events", "team", "partners", "news", "gallery"] as const).map((k) => tab === k && <ListPanel key={k} k={k} initial={initial[k] as any[]} />)}
         {tab === "submissions" && <Submissions formTypes={formTypes} />}

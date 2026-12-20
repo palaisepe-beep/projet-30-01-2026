@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { RunEvent } from "@/lib/types";
 import { RouteThumb } from "./RouteThumb";
+import { Newsletter } from "./Newsletter";
 
 const EventMap = dynamic(() => import("./EventMap"), { ssr: false, loading: () => <div className="h-full w-full animate-pulse bg-forest-2" /> });
 
@@ -65,7 +66,7 @@ function Calendar({ events, selected, onSelect }: { events: EventWithPlaces[]; s
   );
 }
 
-export function EventsExplorer({ events, compact = false }: { events: EventWithPlaces[]; compact?: boolean }) {
+export function EventsExplorer({ events, compact = false, emptyTitle = "Les prochaines dates arrivent très bientôt", emptyText = "" }: { events: EventWithPlaces[]; compact?: boolean; emptyTitle?: string; emptyText?: string }) {
   const [active, setActive] = useState<string | null>(null);
   const [date, setDate] = useState<string | null>(null);
   const [level, setLevel] = useState<string>("Tous");
@@ -74,9 +75,13 @@ export function EventsExplorer({ events, compact = false }: { events: EventWithP
 
   if (!events.length)
     return (
-      <div className="border border-current/20 p-10 text-center">
-        <p className="display-sm mb-3">Prochaines sorties en préparation</p>
-        <p className="opacity-70">Inscris-toi à la newsletter pour être prévenu·e dès l&apos;ouverture des inscriptions.</p>
+      <div className="grain relative grid gap-10 overflow-hidden bg-forest p-8 text-bone md:grid-cols-2 md:items-end md:p-14">
+        <div>
+          <p className="eyebrow mb-6 flex items-center gap-3 text-lime"><span className="h-2 w-2 animate-pulse bg-lime" />Calendrier en préparation</p>
+          <p className="display-md">{emptyTitle}</p>
+          {emptyText && <p className="mt-6 max-w-lg text-bone/75">{emptyText}</p>}
+        </div>
+        <div className="relative z-10"><Newsletter /></div>
       </div>
     );
 

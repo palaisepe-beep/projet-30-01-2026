@@ -12,11 +12,6 @@ import { SingleEventMap } from "@/components/SingleEventMap";
 import { Topo } from "@/components/Topo";
 import { Reveal } from "@/components/Reveal";
 
-export async function generateStaticParams() {
-  const events = await getContent("events");
-  return events.filter((e) => e.published).map((e) => ({ slug: e.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps<"/evenements/[slug]">): Promise<Metadata> {
   const e = await getEventBySlug((await params).slug);
   if (!e) return {};
@@ -26,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/evenements/[slug]
 export default async function Page({ params }: PageProps<"/evenements/[slug]">) {
   const e = await getEventBySlug((await params).slug);
   if (!e) notFound();
-  const regs = await registrationsByEvent();
+  const [regs, texts] = await Promise.all([registrationsByEvent(), getContent("texts")]);
   const remaining = Math.max(0, e.places - (regs[e.id] ?? 0));
   const pts = parseRoute(e.route);
   const past = e.date < new Date().toISOString().slice(0, 10);
@@ -90,7 +85,7 @@ export default async function Page({ params }: PageProps<"/evenements/[slug]">) 
           <div className="lg:col-span-5">
             <div className="bg-ink p-8 text-bone md:p-10 lg:sticky lg:top-24">
               <p className="display-sm mb-2">{past ? "Sortie terminée" : remaining > 0 ? "Je m'inscris" : "Liste d'attente"}</p>
-              <p className="mb-8 text-sm opacity-60">{past ? "Retrouve les prochaines sorties dans le calendrier." : "Gratuit. Tu reçois un rappel la veille avec les dernières infos."}</p>
+              <p className="mb-8 text-sm opacity-60">{past ? "Retrouve les prochaines sorties dans le calendrier." : texts.events.registrationText}</p>
               {!past && (
                 <Form type="inscription" tone="dark" hidden={{ eventId: e.id, eventTitle: e.title, eventDate: e.date }}
                   submitLabel={remaining > 0 ? "Valider mon inscription" : "Rejoindre la liste d'attente"}

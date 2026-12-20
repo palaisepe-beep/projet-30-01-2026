@@ -2,6 +2,7 @@ import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
+import { SUBMISSIONS_DIR } from "./paths";
 
 export const FORM_TYPES = {
   inscription: "Inscriptions aux sorties",
@@ -14,7 +15,7 @@ export type FormType = keyof typeof FORM_TYPES;
 
 export type Submission = { id: string; createdAt: string; data: Record<string, string> };
 
-const DIR = path.join(process.cwd(), "data", "submissions");
+const DIR = SUBMISSIONS_DIR;
 const file = (t: FormType) => path.join(DIR, `${t}.json`);
 
 export async function listSubmissions(type: FormType): Promise<Submission[]> {

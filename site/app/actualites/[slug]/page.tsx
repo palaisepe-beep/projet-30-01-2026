@@ -5,14 +5,11 @@ import { getContent } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Photo } from "@/components/Photo";
 import { Topo } from "@/components/Topo";
+import { RichText } from "@/lib/richtext";
 
 async function getPost(slug: string) {
   const news = await getContent("news");
   return news.find((n) => n.slug === slug && n.published) ?? null;
-}
-
-export async function generateStaticParams() {
-  return (await getContent("news")).filter((n) => n.published).map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/actualites/[slug]">): Promise<Metadata> {
@@ -36,7 +33,7 @@ export default async function Page({ params }: PageProps<"/actualites/[slug]">) 
       </header>
       <div className="container-x -mt-1 max-w-5xl"><Photo media={p.cover} className="aspect-[16/9] w-full" seed={81} cut="corner" priority /></div>
       <div className="container-x prose-asso max-w-3xl py-16 text-lg md:py-24">
-        {p.body.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)}
+        <RichText text={p.body} />
       </div>
     </article>
   );

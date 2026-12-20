@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublishedNews } from "@/lib/content";
+import { getContent, getPublishedNews } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import { RichText, titleLines } from "@/lib/richtext";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
@@ -10,11 +11,11 @@ import { Newsletter } from "@/components/Newsletter";
 export const metadata: Metadata = { title: "Actualités", description: "Les dernières nouvelles de l'association : sorties, bilans, coulisses et annonces." };
 
 export default async function Page() {
-  const news = await getPublishedNews();
+  const [news, texts] = await Promise.all([getPublishedNews(), getContent("texts")]);
   const [first, ...rest] = news;
   return (
     <>
-      <PageHero eyebrow="Actualités" title={["Le journal", <span key="d" className="text-lime">de bord.</span>]} seed={47} />
+      <PageHero eyebrow="Actualités" title={titleLines(texts.news.title)} seed={47} />
       <section className="bg-bone py-20 md:py-28">
         <div className="container-x">
           {!first && <p className="py-20 text-center opacity-60">Aucune actualité publiée pour le moment.</p>}
@@ -49,8 +50,8 @@ export default async function Page() {
       </section>
       <section className="bg-forest py-20 text-bone">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-end">
-          <p className="display-md">Ne rate aucune <span className="text-lime">sortie.</span></p>
-          <Newsletter />
+          <p className="display-md">{titleLines(texts.news.newsletterTitle)}</p>
+          <Newsletter successText={texts.footer.newsletterSuccess} />
         </div>
       </section>
     </>

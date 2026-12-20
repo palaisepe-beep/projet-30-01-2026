@@ -1,4 +1,5 @@
-import type { Member, Settings } from "@/lib/types";
+import type { Member, Settings, Texts } from "@/lib/types";
+import { RichText, titleLines } from "@/lib/richtext";
 import { Button, SectionLabel } from "../Button";
 import { Photo } from "../Photo";
 import { ImageReveal, LineReveal, Reveal } from "../Reveal";
@@ -24,30 +25,32 @@ export function TeamGrid({ team }: { team: Member[] }) {
   );
 }
 
-export function Story({ settings, team }: { settings: Settings; team: Member[] }) {
+export function Story({ settings, team, t }: { settings: Settings; team: Member[]; t: Texts["home"] }) {
   return (
     <section className="relative bg-bone py-24 md:py-40">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index="05">Notre histoire</SectionLabel>
-            <h2 className="display-lg mt-6 text-forest"><LineReveal lines={["Une idée simple.", "Une bande", "motivée."]} /></h2>
-            <p className="hand mt-6 text-4xl text-forest/80">« Et si on arrêtait de râler pour agir ? »</p>
+            <SectionLabel index="05">{t.storyLabel}</SectionLabel>
+            <h2 className="display-lg mt-6 text-forest"><LineReveal lines={titleLines(t.storyTitle)} /></h2>
+            {t.storyQuote && <p className="hand mt-6 text-4xl text-forest/80">{t.storyQuote}</p>}
           </div>
-          <Reveal className="space-y-5 text-lg leading-relaxed text-ink/80 lg:col-span-6 lg:col-start-7 lg:pt-16">
-            <p>Tout est parti d&apos;un constat partagé par une bande de jeunes coureurs : nos parcours préférés étaient jonchés de déchets, et personne ne semblait s&apos;en charger.</p>
-            <p>Plutôt que d&apos;attendre, nous avons décidé d&apos;agir avec ce que nous savions faire : courir, et embarquer du monde avec nous. L&apos;association est née de cette envie d&apos;entreprendre, concrètement, pour notre territoire.</p>
-            <p>Notre ambition : faire grandir le mouvement sortie après sortie, ville après ville, pour qu&apos;un jour courir et prendre soin de son environnement aillent naturellement de pair.</p>
+          <Reveal className="text-lg leading-relaxed text-ink/80 lg:col-span-6 lg:col-start-7 lg:pt-16 [&_p]:mb-5">
+            <RichText text={t.storyBody} />
           </Reveal>
         </div>
         <ImageReveal className="mt-20">
           <Photo media={settings.story.image} className="aspect-[16/9] w-full md:aspect-[21/9]" cut="corner" seed={17} tone="ink" />
         </ImageReveal>
-        <div className="mt-24 mb-10 flex flex-wrap items-end justify-between gap-6">
-          <h3 className="display-md text-forest">Les fondateurs</h3>
-          <Button href="/equipe" variant="ghost-dark">Toute l&apos;équipe</Button>
-        </div>
-        <TeamGrid team={team} />
+        {team.length > 0 && (
+          <>
+            <div className="mt-24 mb-10 flex flex-wrap items-end justify-between gap-6">
+              <h3 className="display-md text-forest">{t.foundersTitle}</h3>
+              <Button href="/equipe" variant="ghost-dark">Toute l&apos;équipe</Button>
+            </div>
+            <TeamGrid team={team} />
+          </>
+        )}
       </div>
     </section>
   );

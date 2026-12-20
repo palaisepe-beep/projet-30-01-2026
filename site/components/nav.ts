@@ -12,4 +12,3 @@ export const NAV_SECONDARY = [
   { href: "/benevole", label: "Devenir bénévole" },
   { href: "/contact", label: "Contact" },
 ];
-export const VALUES = ["Protection de l'environnement", "Dépassement de soi", "Engagement citoyen", "Solidarité", "Esprit d'initiative", "Sport pour tous"];

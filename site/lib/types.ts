@@ -25,6 +25,11 @@ export type Settings = {
   socials: { instagram: string; linkedin: string; tiktok: string };
   helloasso: { membershipUrl: string; donationUrl: string; membershipWidget: string; donationWidget: string };
   partnershipDeckUrl: string;
+  seoDescription: string;
+  /** Affiche publiquement le brief des photos manquantes (utile en préparation). */
+  showPhotoBriefs: boolean;
+  /** Sections de la page d'accueil affichées. */
+  sections: { impact: boolean; events: boolean; steps: boolean; story: boolean; gallery: boolean; partners: boolean };
   hero: { video: string; image: Media };
   mission: { image: Media };
   story: { image: Media };
@@ -101,7 +106,37 @@ export type GalleryItem = {
   after?: Media;
 };
 
+export type TextItem = { title: string; text: string; note?: string; href?: string; tag?: string };
+
+/** Tous les textes éditables du site. Convention des titres : une ligne par « retour », *texte* = couleur d'accent. */
+export type Texts = {
+  home: {
+    heroEyebrow: string; heroTitle: string; heroSubtitle: string; heroCtaPrimary: string; heroCtaSecondary: string; values: string;
+    missionLabel: string; missionTitle: string; missionBody: string; missionHandNote: string; missionBadgeValue: string; missionBadgeText: string;
+    impactLabel: string; impactTitle: string;
+    eventsLabel: string; eventsTitle: string; eventsEmptyTitle: string; eventsEmptyText: string;
+    stepsLabel: string; stepsTitle: string; steps: TextItem[];
+    storyLabel: string; storyTitle: string; storyQuote: string; storyBody: string; foundersTitle: string;
+    galleryLabel: string; galleryTitle: string;
+    partnersLabel: string; partnersTitle: string; partnersText: string; partnersEmpty: string;
+    ctaTitle: string; ctaActions: TextItem[];
+  };
+  footer: { marquee: string; newsletterTitle: string; newsletterText: string; newsletterSuccess: string };
+  association: { title: string; intro: string; valuesTitle: string; values: TextItem[]; charterTitle: string; charterNote: string; charter: string };
+  events: { title: string; intro: string; kitTitle: string; kit: TextItem[]; registrationText: string };
+  impact: { title: string; introGoals: string; introResults: string; methodTitle: string; methodIntro: string; method: TextItem[] };
+  team: { title: string; intro: string; joinText: string };
+  partners: { title: string; intro: string; offers: TextItem[]; formTitle: string; formText: string };
+  news: { title: string; newsletterTitle: string };
+  membership: { title: string; intro: string; perks: TextItem[]; faq: TextItem[]; soonText: string };
+  donation: { title: string; intro: string; uses: TextItem[]; taxNote: string; soonText: string };
+  volunteer: { title: string; intro: string; missions: TextItem[] };
+  contact: { title: string; intro: string };
+  legal: { mentions: string; privacy: string };
+};
+
 export type ContentMap = {
+  texts: Texts;
   settings: Settings;
   stats: Stats;
   events: RunEvent[];
@@ -112,4 +147,4 @@ export type ContentMap = {
 };
 
 export type ContentKey = keyof ContentMap;
-export const CONTENT_KEYS: ContentKey[] = ["settings", "stats", "events", "team", "partners", "news", "gallery"];
+export const CONTENT_KEYS: ContentKey[] = ["texts", "settings", "stats", "events", "team", "partners", "news", "gallery"];

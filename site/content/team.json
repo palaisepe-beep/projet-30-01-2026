@@ -2,17 +2,25 @@
   {
     "id": "m-1",
     "firstName": "Augustin Palaise",
-    "role": "Co-fondateur",
-    "bio": "Présentation à rédiger : parcours, rapport à la course, raison de l'engagement.",
-    "photo": { "src": "/equipe/augustin-palaise.webp", "alt": "Portrait d'Augustin Palaise, co-fondateur", "brief": "" },
-    "placeholder": true
+    "role": "Cofondateur",
+    "bio": "Lycéen à Toulouse, je souhaite mettre mon goût du sport et mon envie d’entreprendre au service d’un projet collectif. À travers cette association, mon ambition est de rendre l’engagement environnemental plus accessible, concret et fédérateur.",
+    "photo": {
+      "src": "/equipe/augustin-palaise.webp",
+      "alt": "Portrait d'Augustin Palaise, cofondateur",
+      "brief": ""
+    },
+    "placeholder": false
   },
   {
     "id": "m-2",
-    "firstName": "Théodore Salin",
-    "role": "Co-fondateur",
-    "bio": "Présentation à rédiger : parcours, rapport à la course, raison de l'engagement.",
-    "photo": { "src": "", "alt": "Portrait de Théodore Salin, co-fondateur", "brief": "Portrait buste, fond neutre, même cadrage que celui d'Augustin" },
-    "placeholder": true
+    "firstName": "Théodore",
+    "role": "Cofondateur",
+    "bio": "À travers cette association, je souhaite réunir des personnes autour d’une même volonté d’agir pour l’environnement. L’idée est de faire de chaque sortie sportive une occasion de se dépasser, de partager et d’avoir un impact positif sur notre territoire.",
+    "photo": {
+      "src": "",
+      "alt": "Portrait de Théodore, cofondateur",
+      "brief": "Portrait de Théodore"
+    },
+    "placeholder": false
   }
 ]

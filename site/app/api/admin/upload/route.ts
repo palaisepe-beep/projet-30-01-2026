@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
 import { isAdmin } from "@/lib/auth";
+import { UPLOADS_DIR } from "@/lib/paths";
 
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg", "video/mp4": "mp4", "application/pdf": "pdf" };
 const MAX = 25 * 1024 * 1024;
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   if (file.size > MAX) return NextResponse.json({ error: "Fichier trop lourd (25 Mo max)." }, { status: 400 });
   const base = file.name.replace(/\.[^.]+$/, "").normalize("NFD").replace(/[^\w-]+/g, "-").toLowerCase().slice(0, 40) || "media";
   const name = `${base}-${crypto.randomBytes(3).toString("hex")}.${ext}`;
-  const dir = path.join(process.cwd(), "data", "uploads");
+  const dir = UPLOADS_DIR;
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
   return NextResponse.json({ url: `/media/${name}` });

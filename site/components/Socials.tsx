@@ -7,20 +7,17 @@ const ICONS = {
 };
 
 export function Socials({ socials, className = "" }: { socials: Settings["socials"]; className?: string }) {
-  const entries = (Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => ({ k, url: socials[k] }));
+  const entries = (Object.keys(ICONS) as (keyof typeof ICONS)[]).map((k) => ({ k, url: socials[k] })).filter((e) => e.url);
+  if (!entries.length) return null;
   return (
     <ul className={`flex gap-3 ${className}`}>
       {entries.map(({ k, url }) => (
         <li key={k}>
-          {url ? (
+          
             <a href={url} target="_blank" rel="noopener noreferrer" aria-label={k} className="grid h-10 w-10 place-items-center ring-1 ring-current/30 transition hover:bg-lime hover:text-ink hover:ring-lime">
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">{ICONS[k]}</svg>
             </a>
-          ) : (
-            <span title={`${k} : lien à renseigner dans l'admin`} aria-label={`${k} (bientôt)`} className="grid h-10 w-10 place-items-center opacity-30 ring-1 ring-current/30">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">{ICONS[k]}</svg>
-            </span>
-          )}
+          
         </li>
       ))}
     </ul>

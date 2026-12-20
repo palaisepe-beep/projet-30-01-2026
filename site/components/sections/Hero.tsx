@@ -2,12 +2,13 @@
 import { useReduce } from "../motion";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import type { Settings } from "@/lib/types";
+import type { Settings, Texts } from "@/lib/types";
+import { titleLines } from "@/lib/richtext";
 import { Button } from "../Button";
 import { GpsTrace } from "../GpsTrace";
 import { TRACES } from "@/lib/traces";
 
-export function Hero({ settings, topo, nextEvent }: { settings: Settings; topo: string[]; nextEvent?: { label: string; href: string } }) {
+export function Hero({ settings, t, topo, nextEvent }: { settings: Settings; t: Texts["home"]; topo: string[]; nextEvent?: { label: string; href: string } }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReduce();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -45,12 +46,12 @@ export function Hero({ settings, topo, nextEvent }: { settings: Settings; topo: 
 
       <motion.div style={reduce ? undefined : { y: yTitle, opacity: fade }} className="container-x relative z-10 flex flex-1 flex-col justify-end pt-32 pb-28 md:pb-32">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="eyebrow mb-6 flex items-center gap-3 text-lime">
-          <span className="h-2 w-2 animate-pulse bg-lime" /> Running &amp; ramassage — {settings.city}
+          <span className="h-2 w-2 animate-pulse bg-lime" /> {t.heroEyebrow}
         </motion.p>
         <h1 className="display-xl">
-          {["Courir pour", "plus que soi."].map((l, i) => (
+          {titleLines(t.heroTitle).map((l, i) => (
             <span key={i} className="-mt-[0.14em] block overflow-hidden pt-[0.14em] pb-[0.03em]">
-              <motion.span className={`block ${i === 1 ? "text-lime" : ""}`} initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}>
+              <motion.span className="block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}>
                 {l}
               </motion.span>
             </span>
@@ -59,12 +60,12 @@ export function Hero({ settings, topo, nextEvent }: { settings: Settings; topo: 
         <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12 md:items-end">
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.9, ease }}
             className="max-w-md text-lg leading-snug text-bone/85 md:col-span-5 md:text-xl">
-            « Chaque foulée est une occasion de rendre notre environnement plus propre. »
+            {t.heroSubtitle}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.15, duration: 0.9, ease }}
             className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
-            <Button href="/adhesion">Rejoindre le mouvement</Button>
-            <Button href="/association" variant="ghost-light">Découvrir notre mission</Button>
+            <Button href="/adhesion">{t.heroCtaPrimary}</Button>
+            <Button href="/association" variant="ghost-light">{t.heroCtaSecondary}</Button>
           </motion.div>
         </div>
       </motion.div>

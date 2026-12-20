@@ -5,8 +5,10 @@ import { parseRoute, routeLength, routeToPath } from "@/lib/geo";
 export type FieldDef = {
   path: string;
   label: string;
-  type: "text" | "textarea" | "number" | "date" | "time" | "select" | "checkbox" | "media" | "file" | "route" | "url";
+  type: "text" | "textarea" | "number" | "date" | "time" | "select" | "checkbox" | "media" | "file" | "route" | "url" | "list";
   options?: string[];
+  /** Pour type « list » : champs de chaque élément. */
+  fields?: FieldDef[];
   help?: string;
   wide?: boolean;
 };
@@ -62,10 +64,35 @@ function Uploader({ value, onChange, accept = "image/*" }: { value: string; onCh
   );
 }
 
+function ListField({ def, value, onChange }: { def: FieldDef; value: any[]; onChange: (v: any[]) => void }) {
+  const list = Array.isArray(value) ? value : [];
+  const move = (i: number, d: number) => { const n = [...list]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x); onChange(n); };
+  const blank = Object.fromEntries((def.fields ?? []).map((f) => [f.path, ""]));
+  return (
+    <div className="space-y-3">
+      {list.map((item, i) => (
+        <div key={i} className="bg-mineral/40 p-4 ring-1 ring-ink/10">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="text-xs font-bold text-ink/50">#{i + 1}</span>
+            <span className="flex-1" />
+            <button type="button" disabled={i === 0} onClick={() => move(i, -1)} className="adm-btn !px-2 !py-1" aria-label="Monter">↑</button>
+            <button type="button" disabled={i === list.length - 1} onClick={() => move(i, 1)} className="adm-btn !px-2 !py-1" aria-label="Descendre">↓</button>
+            <button type="button" onClick={() => onChange(list.filter((_, j) => j !== i))} className="adm-btn !px-2 !py-1 text-red-600" aria-label="Supprimer">✕</button>
+          </div>
+          <ObjectEditor schema={def.fields ?? []} value={item} onChange={(v) => onChange(list.map((x, j) => (j === i ? v : x)))} />
+        </div>
+      ))}
+      <button type="button" onClick={() => onChange([...list, blank])} className="adm-btn">+ Ajouter un élément</button>
+    </div>
+  );
+}
+
 export function FieldInput({ def, value, onChange }: { def: FieldDef; value: any; onChange: (v: any) => void }) {
   switch (def.type) {
+    case "list":
+      return <ListField def={def} value={value} onChange={onChange} />;
     case "textarea":
-      return <textarea value={value ?? ""} onChange={(e) => onChange(e.target.value)} rows={5} className="adm-input" />;
+      return <textarea value={value ?? ""} onChange={(e) => onChange(e.target.value)} rows={Math.min(24, Math.max(3, String(value ?? "").split("\n").length + 1))} className="adm-input" />;
     case "number":
       return <input type="number" value={value ?? 0} step="any" onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))} className="adm-input" />;
     case "date":
@@ -115,7 +142,7 @@ export function ObjectEditor<T>({ schema, value, onChange }: { schema: FieldDef[
   return (
     <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
       {schema.map((def) => (
-        <label key={def.path} className={`block ${def.wide || ["textarea", "media", "route", "file"].includes(def.type) ? "md:col-span-2" : ""}`}>
+        <label key={def.path} className={`block ${def.wide || ["textarea", "media", "route", "file", "list"].includes(def.type) ? "md:col-span-2" : ""}`}>
           <span className="mb-1 block text-xs font-bold tracking-wide text-ink/60 uppercase">{def.label}</span>
           <FieldInput def={def} value={getPath(value, def.path)} onChange={(v) => onChange(setPath(value, def.path, v))} />
           {def.help && <span className="mt-1 block text-xs text-ink/50">{def.help}</span>}

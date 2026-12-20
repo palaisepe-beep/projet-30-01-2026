@@ -21,7 +21,7 @@ export function Photo({ media, className = "", cut = "none", tone = "forest", se
         <div className="absolute inset-0" role="img" aria-label={media.alt}>
           <Topo seed={seed} className="absolute inset-0 h-full w-full" opacity={0.35} cx={300 + (seed * 97) % 400} cy={300 + (seed * 53) % 400} />
           <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
-            <div className="max-w-[80%]">
+            <div className="photo-brief max-w-[80%]">
               <span className="eyebrow block opacity-70">Photo à venir</span>
               {media.brief && <span className="mt-1 block text-xs leading-snug opacity-80">{media.brief}</span>}
             </div>

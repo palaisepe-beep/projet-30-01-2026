@@ -1,11 +1,12 @@
 import type { Stats } from "@/lib/types";
+import { titleLines } from "@/lib/richtext";
 import { formatDate } from "@/lib/format";
 import { SectionLabel } from "../Button";
 import { Counter } from "../Counter";
 import { Topo } from "../Topo";
 import { LineReveal, Reveal } from "../Reveal";
 
-export function Impact({ stats, withIntro = true }: { stats: Stats; withIntro?: boolean }) {
+export function Impact({ stats, withIntro = true, label = "Notre impact", title = "Des chiffres\n*qui se méritent.*" }: { stats: Stats; withIntro?: boolean; label?: string; title?: string }) {
   const goals = stats.mode === "goals";
   return (
     <section className="grain relative overflow-hidden bg-forest py-24 text-bone md:py-36">
@@ -14,8 +15,8 @@ export function Impact({ stats, withIntro = true }: { stats: Stats; withIntro?: 
         {withIntro && (
           <div className="mb-16 grid gap-8 md:mb-24 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <SectionLabel index="02" className="text-lime">Notre impact</SectionLabel>
-              <h2 className="display-lg mt-6"><LineReveal lines={["Des chiffres", <span key="r" className="text-lime">qui se méritent.</span>]} /></h2>
+              <SectionLabel index="02" className="text-lime">{label}</SectionLabel>
+              <h2 className="display-lg mt-6"><LineReveal lines={titleLines(title)} /></h2>
             </div>
             <Reveal className="flex flex-col justify-end lg:col-span-4 lg:col-start-9">
               <span className={`eyebrow mb-4 inline-flex w-fit items-center gap-2 px-3 py-2 ${goals ? "bg-lime text-ink" : "ring-1 ring-lime text-lime"}`}>

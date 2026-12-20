@@ -1,7 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 
-export function Newsletter({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function Newsletter({ tone = "dark", successText = "Bienvenue dans la meute !" }: { tone?: "dark" | "light"; successText?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [msg, setMsg] = useState("");
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -13,7 +13,7 @@ export function Newsletter({ tone = "dark" }: { tone?: "dark" | "light" }) {
     if (res.ok) setState("ok");
     else { setMsg(json.error || "Erreur"); setState("error"); }
   }
-  if (state === "ok") return <p className="hand text-3xl text-lime">Bienvenue dans la meute !</p>;
+  if (state === "ok") return <p className="hand text-3xl text-lime">{successText}</p>;
   return (
     <form onSubmit={onSubmit} className="w-full">
       <div className={`flex border-b ${tone === "dark" ? "border-bone/40 focus-within:border-lime" : "border-ink/40 focus-within:border-ink"} transition-colors`}>

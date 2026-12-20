@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Caveat, Manrope } from "next/font/google";
 import "./globals.css";
-import { getSettings } from "@/lib/content";
+import { getContent, getSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/format";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -15,7 +15,7 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-c
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const description = "Association de course à pied et de protection de l'environnement : des sorties running ouvertes à tous, pendant lesquelles on ramasse les déchets du parcours.";
+  const description = s.seoDescription;
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${s.name} — ${s.tagline}`, template: `%s — ${s.name}` },
@@ -27,13 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Rafraîchit les pages au moins toutes les heures (dates des sorties à venir). */
-export const revalidate = 3600;
-
 export const viewport: Viewport = { themeColor: "#102E25" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const s = await getSettings();
+  const [s, texts] = await Promise.all([getSettings(), getContent("texts")]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
@@ -46,13 +43,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
   return (
     <html lang="fr" className={`${anton.variable} ${manrope.variable} ${caveat.variable}`}>
-      <body>
+      <body data-briefs={s.showPhotoBriefs ? "on" : "off"}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Providers>
         <SmoothScroll />
         <Header name={s.name} city={s.city} coordinates={s.coordinates} />
         <main id="contenu">{children}</main>
-        <Footer settings={s} />
+        <Footer settings={s} t={texts.footer} />
         <CookieNotice />
         </Providers>
       </body>
