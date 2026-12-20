@@ -46,7 +46,28 @@ async function send(payload: Record<string, unknown>) {
     headers: { "api-key": key(), "Content-Type": "application/json", accept: "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!res.ok) console.error("Brevo:", res.status, await res.text().catch(() => ""));
+  const text = res.ok ? "" : await res.text().catch(() => "");
+  if (!res.ok) console.error("Brevo:", res.status, text);
+  return { ok: res.ok, status: res.status, text };
+}
+
+/** Diagnostic depuis l'admin : envoie un e-mail de test à l'adresse de contact et explique un éventuel refus. */
+export async function sendTestEmail(): Promise<{ ok: boolean; message: string }> {
+  const settings = await getContent("settings");
+  const { hasKey, sender } = emailStatus(settings);
+  if (!hasKey) return { ok: false, message: "Aucune clé Brevo : ajoutez BREVO_API_KEY dans Vercel (Settings → Environment Variables), puis faites un Redeploy." };
+  if (!sender) return { ok: false, message: "Renseignez l'e-mail de contact dans Réglages (le même que l'expéditeur validé dans Brevo)." };
+  const from = { email: sender, name: settings.name };
+  const r = await send({ sender: from, to: [{ email: sender }], subject: `Test d'envoi — ${settings.name}`, htmlContent: layout(settings, toHtml("Bravo ! Les e-mails automatiques du site fonctionnent.\n\nCet e-mail de test a été envoyé depuis l'admin.")) });
+  if (r.ok) return { ok: true, message: `E-mail de test envoyé à ${sender}. Regardez la boîte de réception (et les spams).` };
+  let detail = r.text;
+  try { const j = JSON.parse(r.text); detail = [j.code, j.message].filter(Boolean).join(" — "); } catch {}
+  const hint =
+    r.status === 401 ? "La clé Brevo est refusée : vérifiez qu'elle a été copiée en entier (elle commence par xkeysib-), qu'elle n'a pas été supprimée dans Brevo, puis refaites un Redeploy." :
+    r.status === 403 ? "Brevo refuse l'envoi : vérifiez que le compte est activé (bandeau « Verify now » / profil complet) et que la clé a la permission « Transactional email : All »." :
+    r.status === 400 ? "Brevo refuse la demande : vérifiez que l'e-mail de contact est bien un expéditeur validé dans Brevo (Senders)." :
+    "Brevo a renvoyé une erreur.";
+  return { ok: false, message: `${hint} (Réponse de Brevo : ${r.status}${detail ? ` — ${detail}` : ""})` };
 }
 
 /** Envoie l'accusé de réception à la personne et une copie à l'association. */
@@ -71,7 +92,7 @@ export async function notify(type: FormType, data: Record<string, string>) {
   const kind = type === "inscription" && data.status === "liste d'attente" ? "waitlist" : type;
   const subject = texts[`${kind}Subject` as keyof EmailTexts];
   const message = texts[`${kind}Body` as keyof EmailTexts];
-  const jobs: Promise<void>[] = [];
+  const jobs: Promise<unknown>[] = [];
 
   if (subject && message) {
     const cta = event ? button(`${siteUrl()}/evenements/${event.slug}`, "Voir la sortie et le parcours") : "";

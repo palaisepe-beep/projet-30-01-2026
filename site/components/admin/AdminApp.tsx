@@ -265,6 +265,23 @@ function Submissions({ formTypes }: { formTypes: Record<string, string> }) {
   );
 }
 
+function EmailTest() {
+  const [state, setState] = useState<{ busy?: boolean; ok?: boolean; message?: string }>({});
+  return (
+    <div className="bg-white p-4 ring-1 ring-ink/10">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="flex-1 font-bold">E-mails automatiques</h2>
+        <button className="adm-btn" disabled={state.busy} onClick={async () => {
+          setState({ busy: true });
+          const r = await fetch("/api/admin/test-email", { method: "POST" }).then((x) => x.json()).catch(() => ({ ok: false, message: "Impossible de joindre le site." }));
+          setState({ ok: r.ok, message: r.message ?? r.error });
+        }}>{state.busy ? "Envoi…" : "Envoyer un e-mail de test"}</button>
+      </div>
+      {state.message && <p className={`mt-3 text-sm ${state.ok ? "text-forest" : "text-red-600"}`}>{state.ok ? "✓ " : "✕ "}{state.message}</p>}
+    </div>
+  );
+}
+
 export function AdminApp({ initial, counts, formTypes, emails }: { initial: ContentMap; counts: Record<string, number>; formTypes: Record<string, string>; emails: { ready: boolean; hasKey: boolean; sender: string } }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -308,6 +325,7 @@ export function AdminApp({ initial, counts, formTypes, emails }: { initial: Cont
                 </button>
               ))}
             </div>
+            <EmailTest />
             <div>
               <h2 className="mb-3 font-bold">Avant la mise en ligne</h2>
               <ul className="space-y-2">
