@@ -12,8 +12,9 @@ import type { EmailTexts, RunEvent, Settings } from "./types";
  *  - BREVO_LIST_ID (optionnel) : liste Brevo où ajouter les inscrits à la newsletter.
  * Sans clé, rien n'est envoyé : les demandes restent consultables dans l'admin.
  */
-const API = process.env.BREVO_API_URL || "https://api.brevo.com/v3";
-const key = () => process.env.BREVO_API_KEY || "";
+const API = (process.env.BREVO_API_URL || "https://api.brevo.com/v3").trim();
+// trim() : une clé collée avec un espace ou un retour à la ligne en trop ferait échouer chaque envoi.
+const key = () => (process.env.BREVO_API_KEY || "").trim();
 
 export function emailStatus(settings: Settings) {
   const sender = process.env.BREVO_SENDER_EMAIL || settings.email;
@@ -41,11 +42,17 @@ function layout(settings: Settings, body: string) {
 }
 
 async function send(payload: Record<string, unknown>) {
-  const res = await fetch(`${API}/smtp/email`, {
+  let res: Response;
+  try {
+    res = await fetch(`${API}/smtp/email`, {
     method: "POST",
     headers: { "api-key": key(), "Content-Type": "application/json", accept: "application/json" },
     body: JSON.stringify(payload),
   });
+  } catch (e) {
+    console.error("Brevo:", e);
+    return { ok: false, status: 0, text: (e as Error).message };
+  }
   const text = res.ok ? "" : await res.text().catch(() => "");
   if (!res.ok) console.error("Brevo:", res.status, text);
   return { ok: res.ok, status: res.status, text };
@@ -65,6 +72,7 @@ export async function sendTestEmail(): Promise<{ ok: boolean; message: string }>
   const hint =
     r.status === 401 ? "La clé Brevo est refusée : vérifiez qu'elle a été copiée en entier (elle commence par xkeysib-), qu'elle n'a pas été supprimée dans Brevo, puis refaites un Redeploy." :
     r.status === 403 ? "Brevo refuse l'envoi : vérifiez que le compte est activé (bandeau « Verify now » / profil complet) et que la clé a la permission « Transactional email : All »." :
+    r.status === 0 ? "Impossible de contacter Brevo : la clé contient sans doute un caractère en trop. Recollez-la dans Vercel puis faites un Redeploy." :
     r.status === 400 ? "Brevo refuse la demande : vérifiez que l'e-mail de contact est bien un expéditeur validé dans Brevo (Senders)." :
     "Brevo a renvoyé une erreur.";
   return { ok: false, message: `${hint} (Réponse de Brevo : ${r.status}${detail ? ` — ${detail}` : ""})` };

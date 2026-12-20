@@ -273,7 +273,9 @@ function EmailTest() {
         <h2 className="flex-1 font-bold">E-mails automatiques</h2>
         <button className="adm-btn" disabled={state.busy} onClick={async () => {
           setState({ busy: true });
-          const r = await fetch("/api/admin/test-email", { method: "POST" }).then((x) => x.json()).catch(() => ({ ok: false, message: "Impossible de joindre le site." }));
+          const r = await fetch("/api/admin/test-email", { method: "POST" })
+            .then(async (x) => (x.status === 401 ? { ok: false, message: "Session expirée : rechargez la page et reconnectez-vous." } : x.json()))
+            .catch((e) => ({ ok: false, message: `Impossible de joindre le site (${e.message}). Rechargez la page et réessayez.` }));
           setState({ ok: r.ok, message: r.message ?? r.error });
         }}>{state.busy ? "Envoi…" : "Envoyer un e-mail de test"}</button>
       </div>
