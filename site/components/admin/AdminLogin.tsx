@@ -25,7 +25,7 @@ export function AdminLogin({ devHint }: { devHint: boolean }) {
         <input id="pw" name="password" type="password" required autoComplete="current-password" className="field mb-6" autoFocus />
         <button disabled={busy} className="btn btn-lime w-full justify-center"><span>{busy ? "…" : "Se connecter"}</span></button>
         {error && <p role="alert" className="mt-4 text-sm text-red-400">{error}</p>}
-        {devHint && <p className="mt-8 text-xs opacity-60">Mode développement : mot de passe par défaut « admin-dev-local ». Définissez ADMIN_PASSWORD et SESSION_SECRET en production.</p>}
+        {devHint && <p className="mt-8 text-xs opacity-60">Mode développement : mot de passe par défaut « admin-dev-local ». Définissez ADMIN_PASSWORD en production.</p>}
       </form>
     </div>
   );

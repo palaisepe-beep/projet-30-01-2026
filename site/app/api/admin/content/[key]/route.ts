@@ -27,7 +27,7 @@ export async function PUT(req: Request, ctx: RouteContext<"/api/admin/content/[k
   try {
     await saveContent(key as ContentKey, value);
   } catch (e) {
-    return NextResponse.json({ error: `Écriture impossible : ${(e as Error).message}. L'hébergement doit autoriser l'écriture sur disque (voir README).` }, { status: 500 });
+    return NextResponse.json({ error: `Écriture impossible : ${(e as Error).message}. Vérifiez que le stockage Vercel Blob est bien relié au projet (voir README).` }, { status: 500 });
   }
   revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });

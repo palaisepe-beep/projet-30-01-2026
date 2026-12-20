@@ -1,8 +1,7 @@
 import "server-only";
-import { promises as fs } from "fs";
-import path from "path";
 import crypto from "crypto";
-import { SUBMISSIONS_DIR } from "./paths";
+import { revalidateTag, unstable_cache } from "next/cache";
+import { readJson, updateJson } from "./storage";
 
 export const FORM_TYPES = {
   inscription: "Inscriptions aux sorties",
@@ -15,34 +14,37 @@ export type FormType = keyof typeof FORM_TYPES;
 
 export type Submission = { id: string; createdAt: string; data: Record<string, string> };
 
-const DIR = SUBMISSIONS_DIR;
-const file = (t: FormType) => path.join(DIR, `${t}.json`);
+const key = (t: FormType) => `submissions/${t}.json`;
 
 export async function listSubmissions(type: FormType): Promise<Submission[]> {
-  try {
-    return JSON.parse(await fs.readFile(file(type), "utf8"));
-  } catch {
-    return [];
-  }
+  return (await readJson<Submission[]>(key(type)).catch(() => null)) ?? [];
 }
 
 export async function addSubmission(type: FormType, data: Record<string, string>) {
-  await fs.mkdir(DIR, { recursive: true });
-  const list = await listSubmissions(type);
   const entry: Submission = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), data };
-  list.unshift(entry);
-  await fs.writeFile(file(type), JSON.stringify(list, null, 2), "utf8");
+  await updateJson<Submission[]>(key(type), [], (list) => [entry, ...list]);
+  if (type === "inscription") revalidateTag(REG_TAG, { expire: 0 });
   return entry;
 }
 
 export async function deleteSubmission(type: FormType, id: string) {
-  const list = await listSubmissions(type);
-  await fs.writeFile(file(type), JSON.stringify(list.filter((s) => s.id !== id), null, 2), "utf8");
+  await updateJson<Submission[]>(key(type), [], (list) => list.filter((s) => s.id !== id));
+  if (type === "inscription") revalidateTag(REG_TAG, { expire: 0 });
 }
 
+// Nombre d'inscrits par sortie, mis en cache jusqu'à la prochaine inscription.
+const REG_TAG = "registrations";
+const countRegistrations = unstable_cache(
+  async (): Promise<Record<string, number>> => {
+    const list = await listSubmissions("inscription");
+    const out: Record<string, number> = {};
+    for (const s of list) out[s.data.eventId] = (out[s.data.eventId] ?? 0) + 1;
+    return out;
+  },
+  ["registrations-v1"],
+  { tags: [REG_TAG], revalidate: 3600 },
+);
+
 export async function registrationsByEvent(): Promise<Record<string, number>> {
-  const list = await listSubmissions("inscription");
-  const out: Record<string, number> = {};
-  for (const s of list) out[s.data.eventId] = (out[s.data.eventId] ?? 0) + 1;
-  return out;
+  return countRegistrations();
 }

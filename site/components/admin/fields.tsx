@@ -29,11 +29,30 @@ export function setPath<T>(obj: T, path: string, value: unknown): T {
   return clone;
 }
 
-async function upload(file: File): Promise<string> {
+/** Réduit les photos (2400 px max, WebP) avant l'envoi : plus rapide, et compatible avec la limite de 4,5 Mo de Vercel. */
+async function shrink(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type) || file.size < 900 * 1024) return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const out = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/webp", 0.85));
+    if (!out || out.size >= file.size) return file;
+    return new File([out], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
+async function upload(original: File): Promise<string> {
+  const file = await shrink(original);
   const fd = new FormData();
   fd.append("file", file);
   const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-  const json = await res.json();
+  const json = await res.json().catch(() => ({ error: res.status === 413 ? "Fichier trop lourd (4 Mo max)." : "Échec de l'envoi." }));
   if (!res.ok) throw new Error(json.error);
   return json.url;
 }
