@@ -6,7 +6,7 @@ import path from "path";
  * Stockage des données modifiables (contenus, médias, formulaires).
  *
  * - Sur Vercel (hébergement gratuit) : Vercel Blob, activé automatiquement dès qu'un
- *   « Blob store » est relié au projet (variable BLOB_READ_WRITE_TOKEN).
+ *   « Blob store » est relié au projet (variable BLOB_READ_WRITE_TOKEN ou BLOB_STORE_ID).
  * - Ailleurs : fichiers sur le disque, dans DATA_DIR (volume persistant) ou, en local,
  *   dans le dossier du projet.
  *
@@ -20,7 +20,8 @@ interface Backend {
   write(key: string, data: Buffer | string, contentType: string, ifMatch?: string): Promise<boolean>;
 }
 
-export const BLOB_ENABLED = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+// Jeton classique (BLOB_READ_WRITE_TOKEN) ou connexion sans jeton de Vercel (BLOB_STORE_ID + OIDC).
+export const BLOB_ENABLED = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const DATA_DIR = process.env.DATA_DIR || "";
 
 /* ─── Disque ─────────────────────────────────────────────────────────── */
