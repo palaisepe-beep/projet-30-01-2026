@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   // Contenus de départ lus à l'exécution (avant la première modification dans l'admin).
-  outputFileTracingIncludes: { "/**": ["./content/**"], "/opengraph-image": ["./public/brand/ecusson-citron.svg", "./assets/Anton-Regular.ttf"] },
+  outputFileTracingIncludes: { "/**": ["./content/**"], "/opengraph-image": ["./public/brand/symbole-citron.svg", "./assets/Anton-Regular.ttf"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

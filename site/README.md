@@ -45,19 +45,21 @@ Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est su
 
 Sans Vercel Blob, le site enregistre tout sur le disque : dans le dossier indiqué par `DATA_DIR` (un volume persistant), ou dans le projet en local. Exemple sur Railway : Root Directory `site` (le fichier `railway.json` définit les commandes), volume monté sur `/data`, variables `DATA_DIR=/data` et `ADMIN_PASSWORD`.
 
-## Logo (écusson)
+## Logo
 
-Les fichiers du logo sont dans `public/brand/` et téléchargeables depuis le site (`https://<adresse du site>/brand/<fichier>`) :
+Le logo associe une feuille traversée par un tracé GPS (le symbole) et le nom en capitales penchées. Les fichiers sont dans `public/brand/` et téléchargeables depuis le site (`https://<adresse du site>/brand/<fichier>`) :
 
 | Fichier | Usage |
 |---|---|
-| `reseaux-sociaux-profil-1080.png` | photo de profil Instagram, TikTok, LinkedIn, HelloAsso (fond vert) |
-| `reseaux-sociaux-profil-citron-1080.png` | variante fond vert citron |
-| `impression-ecusson-{vert,citron,blanc,noir}-3000.png` | impression (t-shirts, stickers, affiches), fond transparent |
-| `ecusson-*.svg` | versions vectorielles (agrandissables à l'infini, pour l'imprimeur) |
-| `icone-lime-sur-vert.svg` | version simplifiée pour les très petites tailles (icône d'onglet) |
+| `reseaux-sociaux-profil-1080.png` | photo de profil Instagram, TikTok, LinkedIn, HelloAsso (fond vert, symbole citron) |
+| `reseaux-sociaux-profil-blanc-1080.png` / `.jpg` | variante fond blanc, symbole vert |
+| `reseaux-sociaux-profil-citron-1080.png` | variante fond citron, symbole vert |
+| `impression-logo-{vert,citron,blanc,noir}-3000.png` | logo complet (symbole + nom), fond transparent : t-shirts, affiches, dossiers |
+| `impression-symbole-{vert,citron,blanc,noir}-3000.png` | symbole seul, fond transparent : stickers, dos de t-shirt, petits formats |
+| `horizontal-*.svg`, `empile-*.svg`, `symbole-*.svg` | versions vectorielles (agrandissables à l'infini, pour l'imprimeur) |
+| `icone.svg` | icône carrée (onglet du navigateur, écran d'accueil) |
 
-Dans le site, l'écusson est dessiné par `components/Badge.tsx` (il prend la couleur du texte autour). Les textes sont vectorisés : aucune police n'est nécessaire pour l'afficher ou l'imprimer.
+Dans le site, le symbole est dessiné par `components/Mark.tsx` (il prend la couleur du texte autour). Les textes des fichiers sont vectorisés : aucune police n'est nécessaire pour les afficher ou les imprimer.
 
 ## Tout se gère depuis l'admin (`/admin`)
 

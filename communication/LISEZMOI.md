@@ -1,0 +1,77 @@
+# Kit de lancement — réseaux sociaux RUN FOR CLEAN
+
+## LinkedIn
+
+| Fichier | Où le mettre |
+|---|---|
+| `linkedin-banniere-page-1128x191.png` | Page de l'association → Modifier la page → **Image de couverture** |
+| `linkedin-banniere-profil-perso-1584x396.png` | Profil personnel de chaque cofondateur → **Photo d'arrière-plan** |
+
+Le logo (et la photo de profil) se superpose en bas à gauche : la bannière est conçue pour laisser cette zone libre.
+
+## Instagram — 6 premières publications (format portrait 4:5)
+
+Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 06. Toutes les légendes renvoient au site (« lien en bio »).
+
+### 01 — Lancement (`instagram-01-lancement.png`)
+> Courir pour plus que soi. 🏃🌱
+>
+> RUN FOR CLEAN est né à Toulouse : une association qui réunit la course à pied et le ramassage de déchets.
+> Une sortie, un groupe, des sacs, et une ville un peu plus propre à chaque kilomètre.
+>
+> Abonne-toi pour ne pas rater la première sortie 👀 Lien en bio.
+>
+> #runforclean #toulouse #running #plogging #ecologie #courseapied
+
+### 02 — Le principe (`instagram-02-le-principe.png`)
+> Et si chaque kilomètre comptait double ? 🤔
+>
+> Le principe est simple : on court ensemble, et sur le parcours on ramasse les déchets qu'on croise.
+> Du sport pour toi, un geste concret pour la planète. 💚
+>
+> #runforclean #plogging #toulouse #runningcommunity #zerodechet
+
+### 03 — Comment ça marche (`instagram-03-comment-ca-marche.png`)
+> Rejoindre une sortie, c'est 3 étapes :
+> 01 — Inscris-toi : choisis une sortie près de chez toi.
+> 02 — Cours à ton rythme : tous les niveaux sont les bienvenus.
+> 03 — Fais la différence : on ramasse les déchets tout au long du parcours.
+>
+> Toi, tu apportes tes baskets. On s'occupe du reste ensemble. 👟
+>
+> #runforclean #toulouse #running #plogging #sportpourtous
+
+### 04 — Nos objectifs (`instagram-04-objectifs.png`)
+> Nos objectifs pour la première saison 🎯
+> 1 000 km parcourus collectivement
+> 500 kg de déchets collectés
+> 100 participants différents
+> 20 sorties organisées
+>
+> Ce sont des objectifs, pas encore des résultats : on ne les atteindra qu'ensemble. Tu en es ?
+>
+> #runforclean #toulouse #objectif #plogging #engagement
+
+### 05 — Qui sommes-nous (`instagram-05-qui-sommes-nous.png`)
+> Deux jeunes. Une idée. 💡
+>
+> Nous sommes Augustin et Théodore, cofondateurs de RUN FOR CLEAN.
+> On voulait agir concrètement pour notre territoire, en faisant ce qu'on aime : courir.
+> Alors on a lancé le mouvement. La suite, on l'écrit avec vous.
+>
+> #runforclean #toulouse #jeunesseengagee #association #running
+
+### 06 — Rejoins-nous (`instagram-06-rejoins-nous.png`)
+> Le prochain pas est le tien. 👣
+>
+> La première sortie arrive très bientôt. Tous les niveaux sont bienvenus : débutants, joggeurs du dimanche ou coureurs confirmés.
+>
+> 👉 Inscris-toi à la newsletter sur le site (lien en bio) pour être prévenu·e en premier.
+> 📣 Partage ce post à quelqu'un qui devrait venir courir avec toi !
+>
+> #runforclean #toulouse #running #plogging #rejoinslemouvement
+
+## Rappels
+- Photo de profil : `site/public/brand/reseaux-sociaux-profil-1080.png` (aussi en ligne : `/brand/reseaux-sociaux-profil-1080.png` sur le site).
+- Une fois les comptes créés, coller leurs adresses dans l'admin du site → **Réglages** pour afficher les icônes.
+- Dès la première sortie, publier de **vraies photos** : c'est ce qui fera le plus vivre le compte.
