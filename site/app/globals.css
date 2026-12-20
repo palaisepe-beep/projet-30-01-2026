@@ -32,7 +32,7 @@
 }
 @utility display-xl { @apply display; font-size: clamp(3.4rem, 17vw, 6rem); @media (width >= 48rem) { font-size: clamp(5rem, 13.5vw, 13rem); } }
 @utility display-lg { @apply display; font-size: clamp(2.8rem, 8.5vw, 8rem); }
-@utility display-md { @apply display; font-size: clamp(2.2rem, 5.5vw, 5rem); }
+@utility display-md { @apply display; font-size: clamp(2.2rem, 5.5vw, 5rem); line-height: 0.95; }
 @utility display-sm { @apply display; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 0.95; }
 @utility eyebrow {
   font-family: var(--font-mono);

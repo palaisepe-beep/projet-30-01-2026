@@ -35,7 +35,7 @@ const SCHEMAS: Record<Exclude<ContentKey, "settings" | "stats">, { title: string
     title: "Équipe",
     itemLabel: (m) => `${m.firstName} — ${m.role}${m.placeholder ? " (à compléter)" : ""}`,
     fields: [
-      { path: "firstName", label: "Prénom", type: "text" },
+      { path: "firstName", label: "Prénom et nom", type: "text" },
       { path: "role", label: "Fonction", type: "text" },
       { path: "bio", label: "Courte présentation", type: "textarea" },
       { path: "photo", label: "Portrait", type: "media" },

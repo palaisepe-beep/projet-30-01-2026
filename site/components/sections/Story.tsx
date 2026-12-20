@@ -5,15 +5,15 @@ import { ImageReveal, LineReveal, Reveal } from "../Reveal";
 
 export function TeamGrid({ team }: { team: Member[] }) {
   return (
-    <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={`grid gap-x-6 gap-y-14 sm:grid-cols-2 ${team.length <= 2 ? "lg:gap-x-16 xl:max-w-5xl" : "lg:grid-cols-3"}`}>
       {team.map((m, i) => (
-        <Reveal as="li" key={m.id} delay={i * 0.1} className={i % 3 === 1 ? "lg:mt-20" : ""}>
+        <Reveal as="li" key={m.id} delay={i * 0.1} className={(team.length <= 2 ? i % 2 === 1 : i % 3 === 1) ? "sm:mt-20" : ""}>
           <div className="group">
             <div className="overflow-hidden">
               <Photo media={m.photo} className="aspect-[3/4] w-full transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" tone={i % 2 ? "ink" : "forest"} seed={30 + i} duotone />
             </div>
             <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-current/20 pb-4">
-              <h3 className="display text-4xl">{m.firstName}</h3>
+              <h3 className="display text-4xl leading-[0.9]">{m.firstName}</h3>
               <span className="eyebrow text-right opacity-60">{m.role}</span>
             </div>
             <p className={`mt-4 leading-relaxed ${m.placeholder ? "italic opacity-50" : "opacity-80"}`}>{m.bio}</p>
