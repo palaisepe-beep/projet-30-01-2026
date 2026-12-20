@@ -10,12 +10,17 @@ export function TeamGrid({ team }: { team: Member[] }) {
       {team.map((m, i) => (
         <Reveal as="li" key={m.id} delay={i * 0.1} className={(team.length <= 2 ? i % 2 === 1 : i % 3 === 1) ? "sm:mt-20" : ""}>
           <div className="group">
-            <div className="overflow-hidden">
-              <Photo media={m.photo} className="aspect-[3/4] w-full transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" tone={i % 2 ? "ink" : "forest"} seed={30 + i} duotone />
+            <div className="relative">
+              {/* Bloc citron qui sort de derrière la photo au survol */}
+              <span aria-hidden className="absolute inset-0 bg-lime transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:translate-y-3" />
+              <div className="relative overflow-hidden transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-x-1 group-hover:-translate-y-1">
+                <Photo media={m.photo} className="aspect-[3/4] w-full transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" tone={i % 2 ? "ink" : "forest"} seed={30 + i} duotone />
+              </div>
             </div>
-            <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-current/20 pb-4">
-              <h3 className="display text-4xl leading-[0.9]">{m.firstName}</h3>
+            <div className="relative mt-6 flex items-baseline justify-between gap-4 border-b border-current/20 pb-4">
+              <h3 className="display text-4xl leading-[0.9] transition-colors duration-500 group-hover:text-forest">{m.firstName}</h3>
               <span className="eyebrow text-right opacity-60">{m.role}</span>
+              <span aria-hidden className="absolute -bottom-px left-0 h-[3px] w-full origin-left scale-x-0 bg-forest transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100" />
             </div>
             <p className={`mt-4 leading-relaxed ${m.placeholder ? "italic opacity-50" : "opacity-80"}`}>{m.bio}</p>
           </div>
