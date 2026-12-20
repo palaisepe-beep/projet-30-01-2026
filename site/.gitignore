@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+# Données collectées par les formulaires (personnelles, RGPD) et médias téléversés
+data/submissions/
+data/uploads/
+content/*.bak

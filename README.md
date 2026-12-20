@@ -107,3 +107,9 @@ numériquement. Avant de diffuser l'outil à toute l'équipe :
 - En cas de référence circulaire entre fichiers (A dépend de B qui dépend de
   A), l'outil le signale dans le journal et traite quand même les fichiers
   concernés, mais l'ordre n'est plus garanti pour eux.
+
+---
+
+## Site web de l'association
+
+Le dossier [`site/`](site/) contient le site internet de l'association course à pied & environnement (Next.js). Voir [`site/README.md`](site/README.md).

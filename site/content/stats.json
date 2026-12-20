@@ -1,0 +1,32 @@
+{
+  "mode": "goals",
+  "periodLabel": "Objectifs première saison",
+  "note": "Ces chiffres sont des objectifs, pas des résultats. Ils seront remplacés par nos données réelles au fil des sorties.",
+  "items": [
+    {
+      "key": "km",
+      "label": "Kilomètres parcourus collectivement",
+      "unit": "km",
+      "value": 1000
+    },
+    {
+      "key": "kg",
+      "label": "Kilogrammes de déchets collectés",
+      "unit": "kg",
+      "value": 500
+    },
+    {
+      "key": "people",
+      "label": "Participants différents",
+      "unit": "",
+      "value": 100
+    },
+    {
+      "key": "events",
+      "label": "Sorties organisées",
+      "unit": "",
+      "value": 20
+    }
+  ],
+  "updatedAt": "2026-12-20"
+}
