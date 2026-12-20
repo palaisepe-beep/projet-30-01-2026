@@ -1,0 +1,5 @@
+[
+  { "id": "m-1", "firstName": "Prénom", "role": "Co-fondateur·rice — Présidence", "bio": "Présentation à rédiger : parcours, rapport à la course, raison de l'engagement.", "photo": { "src": "", "alt": "Portrait", "brief": "Portrait buste, fond neutre extérieur, tenue de course, regard caméra" }, "placeholder": true },
+  { "id": "m-2", "firstName": "Prénom", "role": "Co-fondateur·rice — Trésorerie", "bio": "Présentation à rédiger : parcours, rapport à la course, raison de l'engagement.", "photo": { "src": "", "alt": "Portrait", "brief": "Portrait buste, fond neutre extérieur, tenue de course, regard caméra" }, "placeholder": true },
+  { "id": "m-3", "firstName": "Prénom", "role": "Co-fondateur·rice — Événements", "bio": "Présentation à rédiger : parcours, rapport à la course, raison de l'engagement.", "photo": { "src": "", "alt": "Portrait", "brief": "Portrait buste, fond neutre extérieur, tenue de course, regard caméra" }, "placeholder": true }
+]

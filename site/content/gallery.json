@@ -1,0 +1,11 @@
+[
+  { "id": "g-1", "category": "Groupe", "format": "wide", "image": { "src": "", "alt": "Groupe au départ", "brief": "Groupe en mouvement, plan large, filé" } },
+  { "id": "g-2", "category": "Portrait", "format": "portrait", "image": { "src": "", "alt": "Portrait spontané", "brief": "Portrait essoufflé et souriant, fin de sortie" } },
+  { "id": "g-3", "category": "Ramassage", "format": "square", "image": { "src": "", "alt": "Ramassage", "brief": "Main gantée saisissant une canette, gros plan" } },
+  { "id": "g-4", "category": "Paysage", "format": "landscape", "image": { "src": "", "alt": "Paysage", "brief": "Berges de la Garonne à l'aube, brume" } },
+  { "id": "g-5", "category": "Convivialité", "format": "portrait", "image": { "src": "", "alt": "Convivialité", "brief": "Tape dans la main, éclats de rire à l'arrivée" } },
+  { "id": "g-6", "category": "Avant / Après", "format": "landscape", "image": { "src": "", "alt": "Avant intervention", "brief": "Berge encombrée de déchets — AVANT" }, "after": { "src": "", "alt": "Après intervention", "brief": "Même cadrage, berge nettoyée — APRÈS" } },
+  { "id": "g-7", "category": "Groupe", "format": "square", "image": { "src": "", "alt": "Foulées", "brief": "Pieds en mouvement, plan au ras du sol" } },
+  { "id": "g-8", "category": "Ramassage", "format": "portrait", "image": { "src": "", "alt": "Sacs pleins", "brief": "Sacs de collecte alignés, bilan de la sortie" } },
+  { "id": "g-9", "category": "Paysage", "format": "wide", "image": { "src": "", "alt": "Chemin de halage", "brief": "Chemin de halage du Canal du Midi, perspective" } }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "n-1",
+    "slug": "le-site-est-en-ligne",
+    "title": "Le site est en ligne",
+    "date": "2026-12-20",
+    "excerpt": "Événements, inscriptions, adhésion : tout ce qu'il faut pour nous rejoindre est désormais réuni ici.",
+    "body": "Ce site est notre nouveau point de ralliement. Vous y trouverez le calendrier des prochaines sorties, la carte des parcours et les formulaires pour vous inscrire, devenir bénévole ou nous proposer un partenariat.\n\nNos chiffres d'impact y seront publiés en toute transparence, sortie après sortie.\n\nÀ très vite sur les parcours.",
+    "cover": { "src": "", "alt": "Coureurs au départ", "brief": "Départ d'une sortie, groupe de dos, lumière du matin" },
+    "published": true
+  }
+]

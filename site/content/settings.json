@@ -1,0 +1,27 @@
+{
+  "name": "TRACE",
+  "legalName": "Association TRACE — nom provisoire, à compléter",
+  "tagline": "Courir pour plus que soi.",
+  "city": "Toulouse",
+  "coordinates": "43.6047° N — 1.4442° E",
+  "email": "contact@exemple.fr",
+  "phone": "",
+  "address": "Adresse du siège à compléter",
+  "rna": "",
+  "siret": "",
+  "publicationDirector": "À compléter",
+  "host": "À compléter (nom, adresse et téléphone de l'hébergeur)",
+  "socials": { "instagram": "", "linkedin": "", "tiktok": "" },
+  "helloasso": { "membershipUrl": "", "donationUrl": "", "membershipWidget": "", "donationWidget": "" },
+  "partnershipDeckUrl": "",
+  "hero": {
+    "video": "",
+    "image": { "src": "", "alt": "Groupe de jeunes coureurs au lever du jour", "brief": "Groupe de 6 à 10 coureurs, plan large, lumière rasante du matin, bord de Garonne ou chemin forestier" }
+  },
+  "mission": {
+    "image": { "src": "", "alt": "Coureuse ramassant un déchet sur un sentier", "brief": "Coureuse accroupie ramassant un déchet, sac de collecte à la main, cadrage serré, profondeur de champ courte" }
+  },
+  "story": {
+    "image": { "src": "", "alt": "Les fondateurs de l'association", "brief": "Les fondateurs ensemble, portrait spontané après une sortie, lumière naturelle" }
+  }
+}
