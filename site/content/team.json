@@ -13,13 +13,13 @@
   },
   {
     "id": "m-2",
-    "firstName": "Théodore",
+    "firstName": "Théodore Salin",
     "role": "Cofondateur",
     "bio": "À travers cette association, je souhaite réunir des personnes autour d’une même volonté d’agir pour l’environnement. L’idée est de faire de chaque sortie sportive une occasion de se dépasser, de partager et d’avoir un impact positif sur notre territoire.",
     "photo": {
       "src": "",
-      "alt": "Portrait de Théodore, cofondateur",
-      "brief": "Portrait de Théodore"
+      "alt": "Portrait de Théodore Salin, cofondateur",
+      "brief": "Portrait de Théodore Salin"
     },
     "placeholder": false
   }
