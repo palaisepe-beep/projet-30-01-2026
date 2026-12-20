@@ -109,7 +109,18 @@ export type GalleryItem = {
 export type TextItem = { title: string; text: string; note?: string; href?: string; tag?: string };
 
 /** Tous les textes éditables du site. Convention des titres : une ligne par « retour », *texte* = couleur d'accent. */
+export type EmailTexts = {
+  signature: string;
+  inscriptionSubject: string; inscriptionBody: string;
+  waitlistSubject: string; waitlistBody: string;
+  newsletterSubject: string; newsletterBody: string;
+  benevoleSubject: string; benevoleBody: string;
+  contactSubject: string; contactBody: string;
+  partenariatSubject: string; partenariatBody: string;
+};
+
 export type Texts = {
+  emails: EmailTexts;
   home: {
     heroEyebrow: string; heroTitle: string; heroSubtitle: string; heroCtaPrimary: string; heroCtaSecondary: string; values: string;
     missionLabel: string; missionTitle: string; missionBody: string; missionHandNote: string; missionBadgeValue: string; missionBadgeText: string;

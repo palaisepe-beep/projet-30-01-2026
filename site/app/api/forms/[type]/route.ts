@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { addSubmission, FORM_TYPES, type FormType, registrationsByEvent } from "@/lib/submissions";
 import { getContent } from "@/lib/content";
@@ -57,12 +57,13 @@ export async function POST(req: Request, ctx: RouteContext<"/api/forms/[type]">)
     const { listSubmissions } = await import("@/lib/submissions");
     const existing = await listSubmissions("newsletter");
     if (existing.some((s) => s.data.email.toLowerCase() === data.email.toLowerCase())) return NextResponse.json({ ok: true });
-    await subscribeNewsletter(data.email);
+    after(() => subscribeNewsletter(data.email));
   }
 
   data.consentAt = new Date().toISOString();
   await addSubmission(t, data);
   if (t === "inscription") revalidatePath("/", "layout");
-  notify(t, data).catch(() => {});
+  // Envoi après la réponse, pour ne pas faire attendre la personne.
+  after(() => notify(t, data).catch((e) => console.error("E-mail:", e)));
   return NextResponse.json({ ok: true });
 }

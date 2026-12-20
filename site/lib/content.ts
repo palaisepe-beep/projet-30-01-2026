@@ -22,7 +22,23 @@ const readCached = unstable_cache(readRaw, ["content-v1"], { tags: [CONTENT_TAG]
 
 export async function getContent<K extends ContentKey>(key: K): Promise<ContentMap[K]> {
   await connection();
-  return JSON.parse(await readCached(key)) as ContentMap[K];
+  const value = JSON.parse(await readCached(key));
+  return (key === "texts" || key === "settings" ? withDefaults(value, await repoDefault(key)) : value) as ContentMap[K];
+}
+
+/** Ajoute les rubriques apparues dans une mise à jour du site à un contenu déjà enregistré dans l'admin. */
+const defaults = new Map<ContentKey, Promise<Record<string, unknown>>>();
+const repoDefault = (key: ContentKey) => {
+  if (!defaults.has(key)) defaults.set(key, fs.readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "content", `${key}.json`), "utf8").then(JSON.parse));
+  return defaults.get(key)!;
+};
+function withDefaults(value: Record<string, unknown>, defaults: Record<string, unknown>) {
+  const out: Record<string, unknown> = { ...defaults, ...value };
+  for (const [k, d] of Object.entries(defaults)) {
+    const v = value[k];
+    if (d && v && typeof d === "object" && typeof v === "object" && !Array.isArray(d)) out[k] = { ...(d as object), ...(v as object) };
+  }
+  return out;
 }
 
 export async function saveContent<K extends ContentKey>(key: K, value: ContentMap[K]) {
