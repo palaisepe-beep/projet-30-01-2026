@@ -18,7 +18,8 @@ async function readRaw(key: ContentKey): Promise<string> {
 
 // Mis en cache entre deux modifications : le stockage n'est relu qu'après un enregistrement dans l'admin.
 const CONTENT_TAG = "content";
-const readCached = unstable_cache(readRaw, ["content-v1"], { tags: [CONTENT_TAG], revalidate: 3600 });
+// La clé change à chaque déploiement : une mise à jour du site relit aussitôt les contenus.
+const readCached = unstable_cache(readRaw, ["content-v1", process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || ""], { tags: [CONTENT_TAG], revalidate: 3600 });
 
 export async function getContent<K extends ContentKey>(key: K): Promise<ContentMap[K]> {
   await connection();
