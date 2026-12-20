@@ -22,7 +22,7 @@ Le site fonctionne avec la formule gratuite de Vercel (« Hobby »). Les contenu
 2. **Add New… → Project**, importer ce dépôt.
 3. Dans l'écran d'import, **Root Directory → Edit → `site`**. Le reste est détecté automatiquement (Next.js).
 4. **Environment Variables** : ajouter `ADMIN_PASSWORD` = le mot de passe de l'admin (12 caractères minimum). Puis **Deploy**.
-5. Une fois déployé : onglet **Storage → Create Database → Blob**, choisir l'accès **Private**, puis **Connect** au projet. Vercel ajoute tout seul la variable `BLOB_READ_WRITE_TOKEN`.
+5. Une fois déployé : onglet **Storage → Create Database → Blob**, choisir l'accès **Private**, puis **Connect** au projet. Vercel ajoute tout seul les variables du stockage (`BLOB_STORE_ID`, et `BLOB_READ_WRITE_TOKEN` si la case du jeton est cochée : les deux fonctionnent).
 6. Onglet **Deployments → ⋯ → Redeploy** pour que le site prenne en compte le stockage.
 
 Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est sur `/admin`. Pour un nom de domaine : **Settings → Domains**.
@@ -30,7 +30,7 @@ Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est su
 | Variable | Valeur |
 |---|---|
 | `ADMIN_PASSWORD` | **obligatoire** — mot de passe de l'admin (12 caractères minimum) |
-| `BLOB_READ_WRITE_TOKEN` | ajoutée automatiquement en reliant le Blob store |
+| `BLOB_STORE_ID` / `BLOB_READ_WRITE_TOKEN` | ajoutées automatiquement en reliant le Blob store |
 | *(optionnel)* `NEXT_PUBLIC_SITE_URL` | adresse publique si vous branchez un nom de domaine (sinon l'adresse Vercel est utilisée) |
 | *(optionnel)* `SESSION_SECRET` | clé de session de 32+ caractères (sinon dérivée du mot de passe ; changer le mot de passe déconnecte l'admin) |
 | *(optionnel)* `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | notifications e-mail des formulaires |
