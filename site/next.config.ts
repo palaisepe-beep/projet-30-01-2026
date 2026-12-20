@@ -10,6 +10,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
+  // Contenus de départ lus à l'exécution (avant la première modification dans l'admin).
+  outputFileTracingIncludes: { "/**": ["./content/**"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

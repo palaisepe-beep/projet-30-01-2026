@@ -5,10 +5,16 @@ import { cookies } from "next/headers";
 export const SESSION_COOKIE = "admin_session";
 const MAX_AGE = 60 * 60 * 8; // 8 h
 
+/**
+ * Clé de signature des sessions : SESSION_SECRET si défini, sinon dérivée du mot de passe admin
+ * (changer le mot de passe déconnecte alors toutes les sessions ouvertes).
+ */
 function secret() {
   const s = process.env.SESSION_SECRET;
   if (s && s.length >= 32) return s;
-  if (process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET manquant ou trop court (32 caractères minimum).");
+  const p = process.env.ADMIN_PASSWORD;
+  if (p && p.length >= 12) return crypto.createHash("sha256").update(`run-for-clean-session:${p}`).digest("hex");
+  if (process.env.NODE_ENV === "production") throw new Error("ADMIN_PASSWORD manquant ou trop court (12 caractères minimum).");
   return "dev-only-secret-do-not-use-in-production-0000";
 }
 

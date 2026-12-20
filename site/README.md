@@ -14,25 +14,36 @@ npm run dev          # http://localhost:3000
 
 Admin : http://localhost:3000/admin. En développement, sans variable d'environnement, le mot de passe est `admin-dev-local`.
 
-## Mise en ligne sur Railway
+## Mise en ligne gratuite sur Vercel (recommandé)
 
-1. **New Project → Deploy from GitHub repo**, choisir ce dépôt.
-2. Dans le service : **Settings → Root Directory** = `site`. Le fichier `site/railway.json` définit déjà les commandes de build et de démarrage.
-3. **Ajouter un volume** (clic droit sur le service → *Attach volume*), point de montage : `/data`. C'est là que sont conservés les contenus modifiés dans l'admin, les photos téléversées et les réponses aux formulaires. Sans volume, tout serait perdu à chaque redéploiement.
-4. **Variables** :
+Le site fonctionne avec la formule gratuite de Vercel (« Hobby »). Les contenus modifiés dans l'admin, les photos et les réponses aux formulaires sont enregistrés dans **Vercel Blob**, le stockage gratuit de Vercel.
+
+1. Sur vercel.com, **Sign Up → Continue with GitHub**.
+2. **Add New… → Project**, importer ce dépôt.
+3. Dans l'écran d'import, **Root Directory → Edit → `site`**. Le reste est détecté automatiquement (Next.js).
+4. **Environment Variables** : ajouter `ADMIN_PASSWORD` = le mot de passe de l'admin (12 caractères minimum). Puis **Deploy**.
+5. Une fois déployé : onglet **Storage → Create Database → Blob**, choisir l'accès **Private**, puis **Connect** au projet. Vercel ajoute tout seul la variable `BLOB_READ_WRITE_TOKEN`.
+6. Onglet **Deployments → ⋯ → Redeploy** pour que le site prenne en compte le stockage.
+
+Le site est en ligne à l'adresse `https://<projet>.vercel.app` ; l'admin est sur `/admin`. Pour un nom de domaine : **Settings → Domains**.
 
 | Variable | Valeur |
 |---|---|
-| `DATA_DIR` | `/data` |
-| `ADMIN_PASSWORD` | mot de passe de l'admin (12 caractères minimum) |
-| `SESSION_SECRET` | chaîne aléatoire de 32+ caractères — `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine.fr` |
+| `ADMIN_PASSWORD` | **obligatoire** — mot de passe de l'admin (12 caractères minimum) |
+| `BLOB_READ_WRITE_TOKEN` | ajoutée automatiquement en reliant le Blob store |
+| *(optionnel)* `NEXT_PUBLIC_SITE_URL` | adresse publique si vous branchez un nom de domaine (sinon l'adresse Vercel est utilisée) |
+| *(optionnel)* `SESSION_SECRET` | clé de session de 32+ caractères (sinon dérivée du mot de passe ; changer le mot de passe déconnecte l'admin) |
 | *(optionnel)* `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | notifications e-mail des formulaires |
 | *(optionnel)* `BREVO_API_KEY`, `BREVO_LIST_ID` | synchronisation de la newsletter |
 
-5. **Settings → Networking → Custom Domain** pour brancher le nom de domaine (ajouter l'enregistrement CNAME indiqué chez le registraire).
+**Bon à savoir**
+- Tant que l'admin n'a rien modifié, le site affiche les contenus du dossier `content/` du dépôt. Dès la première modification, **c'est l'admin qui fait foi** : un redéploiement n'écrase jamais vos changements.
+- Les photos sont automatiquement réduites (2 400 px, WebP) avant l'envoi. Les autres fichiers (PDF, vidéo) sont limités à 4 Mo par la formule gratuite.
+- Pensez à télécharger régulièrement les exports CSV des demandes reçues.
 
-Au premier démarrage, les contenus du dossier `content/` du dépôt sont copiés dans le volume ; ensuite, **c'est l'admin qui fait foi** : un redéploiement n'écrase jamais vos modifications. Pensez à télécharger régulièrement les exports CSV et, si besoin, une sauvegarde du volume (Railway → Volume → Backups).
+## Autre hébergement (serveur Node avec disque)
+
+Sans Vercel Blob, le site enregistre tout sur le disque : dans le dossier indiqué par `DATA_DIR` (un volume persistant), ou dans le projet en local. Exemple sur Railway : Root Directory `site` (le fichier `railway.json` définit les commandes), volume monté sur `/data`, variables `DATA_DIR=/data` et `ADMIN_PASSWORD`.
 
 ## Tout se gère depuis l'admin (`/admin`)
 
