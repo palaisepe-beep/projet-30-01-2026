@@ -27,14 +27,14 @@ const DATA_DIR = process.env.DATA_DIR || "";
 /* ─── Disque ─────────────────────────────────────────────────────────── */
 function diskPath(key: string) {
   // Sans DATA_DIR (local), les contenus restent dans content/ du dépôt, le reste dans data/.
-  if (!DATA_DIR && key.startsWith("content/")) return path.join(process.cwd(), key);
-  return path.join(DATA_DIR || path.join(process.cwd(), "data"), key);
+  if (!DATA_DIR && key.startsWith("content/")) return path.join(/* turbopackIgnore: true */ process.cwd(), key);
+  return path.join(/* turbopackIgnore: true */ DATA_DIR || path.join(process.cwd(), "data"), key);
 }
 
 const disk: Backend = {
   async read(key) {
     try {
-      const data = await fs.readFile(diskPath(key));
+      const data = await fs.readFile(/* turbopackIgnore: true */ diskPath(key));
       return { data, etag: "" };
     } catch {
       return null;
