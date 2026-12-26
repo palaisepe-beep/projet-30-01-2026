@@ -91,3 +91,16 @@ Contenu différent des publications du fil : les questions qu'on se pose avant d
 - `reel-le-concept.mp4` : vidéo sans musique, à publier en Reel en ajoutant un **son tendance** dans Instagram (le son se règle au moment de publier).
 - `reel-le-concept-couverture.jpg` : image de couverture (« Tu cours 5 km. Et ta ville est plus propre. »).
 - `reel-le-concept-v2.mp4` (17 s) : version plus rapide, texte visible dès la première image (à préférer). Couverture : `reel-le-concept-v2-couverture.jpg`.
+
+## Reel « Les déchets en France » (17 s)
+
+Fichiers : `reels/reel-dechets-france.mp4` et `reels/reel-dechets-france-couverture.jpg`.
+
+Déroulé : question d'accroche sur les mégots, carte de France qui se remplit, 23,5 milliards de mégots par an, graphique des déchets ménagers (589 kg en 2010, 563 kg en 2024, objectif 502 kg en 2030), puis zoom sur Toulouse et appel à partager.
+
+Sources affichées à l'écran :
+- 23,5 milliards de mégots jetés par terre ou dans la nature chaque année : ministère de la Transition écologique.
+- 589 / 563 / 502 kg de déchets ménagers et assimilés par habitant : ADEME, dossier de presse SERD 2026 (objectif de la loi AGEC pour 2030).
+- « environ 340 par Français » : calcul, 23,5 milliards ÷ 68 millions d'habitants.
+
+Vidéo muette : ajouter la musique dans l'app Instagram au moment de publier.
