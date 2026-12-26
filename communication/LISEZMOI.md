@@ -82,3 +82,8 @@ Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 0
 2. Sur la story 04, ajouter un **sticker « Lien »** vers `https://runforclean.vercel.app`.
 3. Profil → **+ Nouveau** (à la une) → sélectionner les 4 stories → nom : **Le concept**.
 4. Couverture : **Modifier la couverture** → choisir `story-couverture-concept.png` dans la pellicule.
+
+## Reel « Le concept » (`reels/`, 1080 × 1920, 21 s)
+
+- `reel-le-concept.mp4` : vidéo sans musique, à publier en Reel en ajoutant un **son tendance** dans Instagram (le son se règle au moment de publier).
+- `reel-le-concept-couverture.jpg` : image de couverture (« Tu cours 5 km. Et ta ville est plus propre. »).
