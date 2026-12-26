@@ -9,7 +9,7 @@
 
 Le logo (et la photo de profil) se superpose en bas à gauche : la bannière est conçue pour laisser cette zone libre.
 
-## Instagram — 6 premières publications (format portrait 4:5)
+## Instagram — 6 premières publications (format 3:4, 1080 × 1440 : s’affichent sans être coupées dans la grille du profil)
 
 Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 06. Toutes les légendes renvoient au site (« lien en bio »).
 
@@ -75,3 +75,18 @@ Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 0
 - Photo de profil : `site/public/brand/reseaux-sociaux-profil-1080.png` (aussi en ligne : `/brand/reseaux-sociaux-profil-1080.png` sur le site).
 - Une fois les comptes créés, coller leurs adresses dans l'admin du site → **Réglages** pour afficher les icônes.
 - Dès la première sortie, publier de **vraies photos** : c'est ce qui fera le plus vivre le compte.
+
+## Story à la une « FAQ » (`stories/`, format 1080 × 1920)
+
+Contenu différent des publications du fil : les questions qu'on se pose avant de venir.
+
+1. Publier en story, dans l'ordre : `story-faq-01.png` → `06`.
+2. Sur la story 05, ajouter un **sticker « Lien »** vers `https://runforclean.vercel.app/evenements`.
+3. Sur la story 06, poser le **sticker « Questions »** sur le cadre en pointillés.
+4. Profil → **+ Nouveau** → sélectionner les 6 stories → nom : **FAQ** → couverture : `story-couverture-faq.png`.
+5. Partager aussi le Reel « Le concept » en story et l'ajouter dans une story à la une **Le concept**.
+
+## Reel « Le concept » (`reels/`, 1080 × 1920, 21 s)
+
+- `reel-le-concept.mp4` : vidéo sans musique, à publier en Reel en ajoutant un **son tendance** dans Instagram (le son se règle au moment de publier).
+- `reel-le-concept-couverture.jpg` : image de couverture (« Tu cours 5 km. Et ta ville est plus propre. »).
