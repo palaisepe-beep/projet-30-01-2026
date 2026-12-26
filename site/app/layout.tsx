@@ -35,11 +35,19 @@ export const viewport: Viewport = { themeColor: "#102E25" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [s, texts] = await Promise.all([getSettings(), getContent("texts")]);
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: s.name,
+    alternateName: s.legalName && s.legalName !== s.name ? [s.legalName] : undefined,
+    url: `${siteUrl()}/`,
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
     name: s.name,
     sport: "Running",
+    logo: `${siteUrl()}/icon1.png`,
     url: siteUrl(),
     email: s.email || undefined,
     address: { "@type": "PostalAddress", addressLocality: s.city, addressCountry: "FR" },
@@ -49,6 +57,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="fr" className={`${anton.variable} ${manrope.variable} ${caveat.variable}`}>
       <body data-briefs={s.showPhotoBriefs ? "on" : "off"}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Nom du site affiché par Google au-dessus du résultat (au lieu de l'hébergeur). */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
         <Providers>
         <SmoothScroll />
         <Header name={s.name} city={s.city} coordinates={s.coordinates} />
