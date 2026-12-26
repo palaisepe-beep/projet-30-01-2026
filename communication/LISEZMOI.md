@@ -115,3 +115,7 @@ Texte de la voix off :
 3. « Et nos déchets ménagers ? Ils baissent… mais beaucoup trop lentement. »
 4. « Alors à Toulouse, on agit : on court, et on ramasse. »
 5. « Envoie ça à quelqu'un qui jette ses mégots. Et viens courir avec nous ! »
+
+### Version « voix naturelle » (23 s) — recommandée
+
+`reels/reel-dechets-france-voix-naturelle.mp4` : voix off générée avec Chatterbox (Resemble AI, modèle libre sous licence MIT), plus naturelle que Piper. Le rythme de chaque scène est calé sur sa phrase. Transcription automatique vérifiée. La voix reste une voix de synthèse (le modèle y ajoute un filigrane audio inaudible).
