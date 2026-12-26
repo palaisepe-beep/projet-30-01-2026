@@ -90,3 +90,4 @@ Contenu différent des publications du fil : les questions qu'on se pose avant d
 
 - `reel-le-concept.mp4` : vidéo sans musique, à publier en Reel en ajoutant un **son tendance** dans Instagram (le son se règle au moment de publier).
 - `reel-le-concept-couverture.jpg` : image de couverture (« Tu cours 5 km. Et ta ville est plus propre. »).
+- `reel-le-concept-v2.mp4` (17 s) : version plus rapide, texte visible dès la première image (à préférer). Couverture : `reel-le-concept-v2-couverture.jpg`.
