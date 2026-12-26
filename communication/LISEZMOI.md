@@ -76,12 +76,15 @@ Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 0
 - Une fois les comptes créés, coller leurs adresses dans l'admin du site → **Réglages** pour afficher les icônes.
 - Dès la première sortie, publier de **vraies photos** : c'est ce qui fera le plus vivre le compte.
 
-## Story à la une « Le concept » (`stories/`, format 1080 × 1920)
+## Story à la une « FAQ » (`stories/`, format 1080 × 1920)
 
-1. Publier en story, dans l'ordre : `story-concept-01.png` → `02` → `03` → `04`.
-2. Sur la story 04, ajouter un **sticker « Lien »** vers `https://runforclean.vercel.app`.
-3. Profil → **+ Nouveau** (à la une) → sélectionner les 4 stories → nom : **Le concept**.
-4. Couverture : **Modifier la couverture** → choisir `story-couverture-concept.png` dans la pellicule.
+Contenu différent des publications du fil : les questions qu'on se pose avant de venir.
+
+1. Publier en story, dans l'ordre : `story-faq-01.png` → `06`.
+2. Sur la story 05, ajouter un **sticker « Lien »** vers `https://runforclean.vercel.app/evenements`.
+3. Sur la story 06, poser le **sticker « Questions »** sur le cadre en pointillés.
+4. Profil → **+ Nouveau** → sélectionner les 6 stories → nom : **FAQ** → couverture : `story-couverture-faq.png`.
+5. Partager aussi le Reel « Le concept » en story et l'ajouter dans une story à la une **Le concept**.
 
 ## Reel « Le concept » (`reels/`, 1080 × 1920, 21 s)
 
