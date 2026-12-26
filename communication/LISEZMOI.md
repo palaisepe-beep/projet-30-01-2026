@@ -9,7 +9,7 @@
 
 Le logo (et la photo de profil) se superpose en bas à gauche : la bannière est conçue pour laisser cette zone libre.
 
-## Instagram — 6 premières publications (format portrait 4:5)
+## Instagram — 6 premières publications (format 3:4, 1080 × 1440 : s’affichent sans être coupées dans la grille du profil)
 
 Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 06. Toutes les légendes renvoient au site (« lien en bio »).
 
