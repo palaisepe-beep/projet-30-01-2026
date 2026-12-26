@@ -16,6 +16,9 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-c
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   const description = s.seoDescription;
+  // Accepte le code seul ou la balise <meta ... content="..."> copiée depuis Search Console.
+  const raw = (s.googleVerification || "").trim();
+  const google = (raw.match(/content=["']([^"']+)["']/)?.[1] ?? raw).trim();
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${s.name} — ${s.tagline}`, template: `%s — ${s.name}` },
@@ -24,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", locale: "fr_FR", siteName: s.name, title: `${s.name} — ${s.tagline}`, description },
     twitter: { card: "summary_large_image" },
     alternates: { canonical: "/" },
+    ...(google ? { verification: { google } } : {}),
   };
 }
 
