@@ -26,6 +26,8 @@ export type Settings = {
   helloasso: { membershipUrl: string; donationUrl: string; membershipWidget: string; donationWidget: string };
   partnershipDeckUrl: string;
   seoDescription: string;
+  /** Code de vérification Google Search Console (balise meta). */
+  googleVerification: string;
   /** Affiche publiquement le brief des photos manquantes (utile en préparation). */
   showPhotoBriefs: boolean;
   /** Sections de la page d'accueil affichées. */

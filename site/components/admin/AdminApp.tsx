@@ -86,6 +86,7 @@ const SETTINGS_FIELDS: FieldDef[] = [
   { path: "name", label: "Nom de l'association (logo)", type: "text" },
   { path: "tagline", label: "Signature (onglet du navigateur)", type: "text" },
   { path: "seoDescription", label: "Description pour Google et les partages", type: "textarea" },
+  { path: "googleVerification", label: "Code de vérification Google Search Console (balise ou code seul)", type: "text", wide: true },
   { path: "legalName", label: "Dénomination légale complète", type: "text", wide: true },
   { path: "city", label: "Ville", type: "text" },
   { path: "coordinates", label: "Coordonnées affichées", type: "text" },
