@@ -104,3 +104,14 @@ Sources affichées à l'écran :
 - « environ 340 par Français » : calcul, 23,5 milliards ÷ 68 millions d'habitants.
 
 Vidéo muette : ajouter la musique dans l'app Instagram au moment de publier.
+
+### Versions avec voix off (21 s)
+
+`reels/reel-dechets-france-voix-homme.mp4` et `reels/reel-dechets-france-voix-femme.mp4` : même Reel, un peu ralenti, avec une voix off en français générée par synthèse vocale (Piper, voix libres « tom » et « siwis »). Ajouter une musique dans Instagram en baissant son volume pour garder la voix audible.
+
+Texte de la voix off :
+1. « Devine combien de mégots on jette par terre, chaque année ? »
+2. « Vingt-trois milliards et demi. Soit environ trois cent quarante par personne. »
+3. « Et nos déchets ménagers ? Ils baissent… mais beaucoup trop lentement. »
+4. « Alors à Toulouse, on agit : on court, et on ramasse. »
+5. « Envoie ça à quelqu'un qui jette ses mégots. Et viens courir avec nous ! »
