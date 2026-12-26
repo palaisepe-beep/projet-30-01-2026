@@ -75,3 +75,10 @@ Conseil : publier **une par jour ou tous les deux jours**, dans l'ordre 01 → 0
 - Photo de profil : `site/public/brand/reseaux-sociaux-profil-1080.png` (aussi en ligne : `/brand/reseaux-sociaux-profil-1080.png` sur le site).
 - Une fois les comptes créés, coller leurs adresses dans l'admin du site → **Réglages** pour afficher les icônes.
 - Dès la première sortie, publier de **vraies photos** : c'est ce qui fera le plus vivre le compte.
+
+## Story à la une « Le concept » (`stories/`, format 1080 × 1920)
+
+1. Publier en story, dans l'ordre : `story-concept-01.png` → `02` → `03` → `04`.
+2. Sur la story 04, ajouter un **sticker « Lien »** vers `https://runforclean.vercel.app`.
+3. Profil → **+ Nouveau** (à la une) → sélectionner les 4 stories → nom : **Le concept**.
+4. Couverture : **Modifier la couverture** → choisir `story-couverture-concept.png` dans la pellicule.
